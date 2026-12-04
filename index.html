@@ -1,0 +1,1371 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="robots" content="noindex, nofollow">
+<title>Valencia Shores Virtual Librarian</title>
+<!--
+  Valencia Shores Virtual Librarian - resident screen (prototype v0.1, Dec 4 2026)
+  One self-contained file: CSS, JS and sample data are all inline, so it opens by
+  double-click (file://), from a phone, or from a TV browser. No build step.
+
+  Written for older TV browsers (Hisense VIDAA): plain ES5 JavaScript, flexbox,
+  no CSS grid, no CSS custom properties, no modules, no fetch on file://.
+
+  Keyboard / TV remote:
+    Arrow keys  = move focus (D-pad)
+    Enter / OK  = select
+    Back / Esc  = go back one screen; from Home, nothing
+    Home button (always visible, top right) = reset to Home
+-->
+<style>
+/* ---------- Base: high-contrast dark theme ---------- */
+html, body { margin: 0; padding: 0; background: #000000; color: #ffffff; }
+body {
+  font-family: Arial, Helvetica, "Segoe UI", sans-serif;
+  font-size: 24px;            /* phone minimum */
+  line-height: 1.35;
+  -webkit-text-size-adjust: 100%;
+}
+* { box-sizing: border-box; }
+button, input, select, textarea { font-family: inherit; font-size: inherit; color: inherit; }
+[hidden] { display: none !important; }
+
+/* Focus ring: very visible on a TV from 10 feet */
+.nav:focus, button:focus, input:focus, select:focus, textarea:focus, a:focus {
+  outline: 5px solid #ffd400;
+  outline-offset: 2px;
+  box-shadow: 0 0 0 7px #000000;
+}
+
+.wrap { max-width: 1800px; margin: 0 auto; padding: 16px; }
+
+/* ---------- Top bar ---------- */
+.topbar {
+  display: -webkit-flex; display: flex;
+  -webkit-align-items: center; align-items: center;
+  -webkit-justify-content: space-between; justify-content: space-between;
+  background: #1b1464;          /* vshores.org brand navy */
+  border-bottom: 4px solid #ffd400;
+  padding: 12px 16px;
+}
+.brand { display: -webkit-flex; display: flex; -webkit-align-items: center; align-items: center; }
+.logo {
+  width: 64px; height: 64px; border-radius: 50%;
+  background: #ffd400; color: #000; font-weight: bold; font-size: 28px;
+  display: -webkit-flex; display: flex; -webkit-align-items: center; align-items: center;
+  -webkit-justify-content: center; justify-content: center;
+  margin-right: 16px; -webkit-flex-shrink: 0; flex-shrink: 0;
+}
+.brand h1 { font-size: 30px; margin: 0; line-height: 1.15; }
+.brand .sub { font-size: 20px; color: #e6e6ff; margin: 0; }
+.topbar-actions { display: -webkit-flex; display: flex; -webkit-align-items: center; align-items: center; }
+
+.btn {
+  display: inline-block;
+  min-height: 72px; min-width: 72px;
+  padding: 12px 24px;
+  border: 3px solid #ffffff;
+  border-radius: 14px;
+  background: #1a1a1a; color: #ffffff;
+  font-weight: bold; font-size: 26px;
+  cursor: pointer; text-align: center;
+  margin: 6px;
+}
+.btn-home { background: #ffd400; color: #000000; border-color: #ffd400; }
+.btn-primary { background: #0066cc; border-color: #66b3ff; }
+.btn-toggle[aria-pressed="true"] { background: #0b6b2e; border-color: #7dffab; }
+
+/* ---------- Ask / input bar ---------- */
+.askbar { padding: 16px; background: #0d0d0d; border-bottom: 2px solid #444; }
+.askbar label { display: block; font-size: 24px; font-weight: bold; margin-bottom: 8px; color: #ffd400; }
+.askrow { display: -webkit-flex; display: flex; -webkit-flex-wrap: wrap; flex-wrap: wrap; -webkit-align-items: stretch; align-items: stretch; }
+.askrow input[type="text"] {
+  -webkit-flex: 1 1 320px; flex: 1 1 320px;
+  min-width: 0; max-width: 100%;
+  min-height: 80px; padding: 12px 18px;
+  font-size: 28px;
+  background: #000; color: #fff;
+  border: 3px solid #ffffff; border-radius: 14px;
+  margin: 6px;
+}
+.askrow input[type="text"]::-webkit-input-placeholder { color: #bdbdbd; }
+.askrow input[type="text"]::placeholder { color: #bdbdbd; }
+.mic-btn { min-width: 120px; }
+.mic-btn.listening { background: #b30000; border-color: #ff8080; }
+.hint { font-size: 20px; color: #d0d0d0; margin: 6px; }
+
+/* ---------- Screens ---------- */
+.screen { display: none; }
+.screen.active { display: block; }
+.screen-title { font-size: 38px; margin: 18px 0 6px; color: #ffd400; }
+.screen-lead { font-size: 24px; margin: 0 0 14px; color: #e0e0e0; }
+
+.badge {
+  display: inline-block; font-size: 18px; font-weight: bold;
+  padding: 3px 10px; border-radius: 8px; margin-left: 8px; vertical-align: middle;
+  border: 2px solid;
+}
+.badge-real { color: #7dffab; border-color: #7dffab; }
+.badge-example { color: #ffb84d; border-color: #ffb84d; }
+.badge-private { color: #ff8080; border-color: #ff8080; }
+
+/* ---------- Home layout ---------- */
+.home-grid { display: -webkit-flex; display: flex; -webkit-flex-wrap: wrap; flex-wrap: wrap; margin: 0 -8px; }
+.home-col { -webkit-flex: 1 1 100%; flex: 1 1 100%; padding: 8px; }
+.panel {
+  background: #111111; border: 3px solid #555; border-radius: 18px;
+  padding: 16px; height: 100%;
+}
+.panel h2 { font-size: 32px; margin: 0 0 12px; }
+.panel h2 .icon { margin-right: 10px; }
+
+.list { list-style: none; margin: 0; padding: 0; }
+.item {
+  display: block; width: 100%; text-align: left;
+  background: #1c1c1c; color: #fff;
+  border: 3px solid #777; border-radius: 14px;
+  padding: 14px 16px; margin: 0 0 12px;
+  min-height: 80px; cursor: pointer;
+}
+.item .when { display: block; font-size: 22px; color: #ffd400; font-weight: bold; }
+.item .what { display: block; font-size: 28px; font-weight: bold; }
+.item .where { display: block; font-size: 22px; color: #e0e0e0; }
+.item .src { display: block; font-size: 18px; color: #bdbdbd; margin-top: 4px; }
+
+/* Quick action tiles */
+.qa {
+  display: block; width: 100%; text-align: left;
+  background: #0066cc; color: #fff;
+  border: 3px solid #66b3ff; border-radius: 18px;
+  padding: 18px 20px; margin: 0 0 16px;
+  min-height: 110px; cursor: pointer;
+}
+.qa .qa-title { display: block; font-size: 32px; font-weight: bold; }
+.qa .qa-sub { display: block; font-size: 22px; color: #e6f0ff; margin-top: 4px; }
+.qa.qa-dir { background: #5a2d82; border-color: #c9a0ff; }
+.qa.qa-land { background: #0b6b2e; border-color: #7dffab; }
+.qa.qa-land .qa-sub { color: #e6ffe6; }
+
+.more-link { display: inline-block; font-size: 24px; color: #ffd400; background: none; border: 3px solid #ffd400; border-radius: 12px; padding: 10px 18px; cursor: pointer; min-height: 64px; }
+
+/* ---------- Detail / librarian answer ---------- */
+.card {
+  background: #111; border: 3px solid #555; border-radius: 18px;
+  padding: 20px; margin: 0 0 16px;
+}
+.card h3 { font-size: 32px; margin: 0 0 8px; }
+.card p { margin: 8px 0; }
+.answer { border-color: #ffd400; }
+.answer .spoken { font-size: 34px; font-weight: bold; }
+
+/* ---------- Forms ---------- */
+.form-grid { display: -webkit-flex; display: flex; -webkit-flex-wrap: wrap; flex-wrap: wrap; margin: 0 -10px; }
+.field { -webkit-flex: 1 1 100%; flex: 1 1 100%; padding: 10px; }
+.field label, .field .group-label { display: block; font-size: 26px; font-weight: bold; margin-bottom: 8px; }
+.field .req { color: #ff8080; }
+.field input, .field select, .field textarea {
+  width: 100%; min-width: 0; max-width: 100%; min-height: 80px; padding: 12px 16px;
+  font-size: 28px; background: #000; color: #fff;
+  border: 3px solid #ffffff; border-radius: 12px;
+}
+.field textarea { min-height: 160px; }
+.field .note { font-size: 20px; color: #d0d0d0; margin-top: 6px; }
+.field.prefilled input, .field.prefilled select, .field.prefilled textarea { border-color: #7dffab; }
+.prefill-tag { display: inline-block; font-size: 18px; font-weight: bold; color: #000; background: #7dffab; border-radius: 6px; padding: 2px 8px; margin-left: 8px; }
+
+.choices { display: -webkit-flex; display: flex; -webkit-flex-wrap: wrap; flex-wrap: wrap; }
+.choice {
+  min-height: 80px; padding: 12px 22px; margin: 6px;
+  font-size: 26px; font-weight: bold;
+  background: #1a1a1a; color: #fff; border: 3px solid #fff; border-radius: 12px; cursor: pointer;
+}
+.choice[aria-pressed="true"], .choice[aria-checked="true"] { background: #0b6b2e; border-color: #7dffab; }
+.choice[aria-pressed="true"]:before, .choice[aria-checked="true"]:before { content: "\2713  "; }
+
+.stepper { display: -webkit-flex; display: flex; -webkit-align-items: center; align-items: center; }
+.stepper button { min-width: 90px; min-height: 80px; font-size: 40px; margin: 0; }
+.stepper .val {
+  display: inline-block; min-width: 110px; text-align: center; font-size: 36px; font-weight: bold;
+  padding: 12px; border-top: 3px solid #fff; border-bottom: 3px solid #fff; background: #000;
+}
+
+.form-actions { margin-top: 12px; display: -webkit-flex; display: flex; -webkit-flex-wrap: wrap; flex-wrap: wrap; }
+.form-actions .btn { -webkit-flex: 1 1 260px; flex: 1 1 260px; min-height: 90px; font-size: 30px; }
+
+pre.structured {
+  white-space: pre-wrap; word-wrap: break-word;
+  background: #000; color: #7dffab; border: 3px solid #444; border-radius: 12px;
+  padding: 16px; font-size: 20px; font-family: Consolas, Menlo, monospace;
+}
+
+.stub-note {
+  border: 3px dashed #ffb84d; border-radius: 12px; padding: 12px 16px; margin: 12px 0;
+  font-size: 22px; color: #ffe0b3;
+}
+
+/* ---------- Directory ---------- */
+.gate { max-width: 900px; }
+
+/* ---------- Footer / status ---------- */
+.statusbar {
+  margin-top: 20px; padding: 12px 16px; border-top: 2px solid #444;
+  font-size: 20px; color: #d0d0d0;
+}
+.live { position: absolute; left: -9999px; width: 1px; height: 1px; overflow: hidden; }
+
+/* ---------- Desktop 1000px+ ---------- */
+@media (min-width: 1000px) {
+  body { font-size: 26px; }
+  .home-col { -webkit-flex: 1 1 33%; flex: 1 1 33%; }
+  .field.half { -webkit-flex: 1 1 45%; flex: 1 1 45%; }
+  .brand h1 { font-size: 36px; }
+}
+
+/* ---------- TV / 10-foot UI 1600px+ ---------- */
+@media (min-width: 1600px) {
+  body { font-size: 32px; }
+  .wrap { padding: 24px 40px; }
+  .topbar { padding: 18px 40px; }
+  .logo { width: 90px; height: 90px; font-size: 40px; }
+  .brand h1 { font-size: 52px; }
+  .brand .sub { font-size: 28px; }
+  .btn { font-size: 34px; min-height: 92px; padding: 16px 32px; }
+  .askbar { padding: 20px 40px; }
+  .askbar label { font-size: 32px; }
+  .askrow input[type="text"] { font-size: 38px; min-height: 100px; }
+  .hint { font-size: 26px; }
+  .screen-title { font-size: 56px; }
+  .screen-lead { font-size: 32px; }
+  .panel h2 { font-size: 44px; }
+  .item .when { font-size: 28px; }
+  .item .what { font-size: 36px; }
+  .item .where { font-size: 28px; }
+  .item .src { font-size: 22px; }
+  .qa { min-height: 150px; padding: 24px 28px; }
+  .qa .qa-title { font-size: 44px; }
+  .qa .qa-sub { font-size: 28px; }
+  .badge { font-size: 24px; }
+  .field label, .field .group-label { font-size: 34px; }
+  .field input, .field select, .field textarea { font-size: 36px; min-height: 100px; }
+  .field .note { font-size: 26px; }
+  .choice { font-size: 34px; min-height: 100px; }
+  .form-actions .btn { font-size: 38px; min-height: 110px; }
+  .answer .spoken { font-size: 48px; }
+  .card h3 { font-size: 44px; }
+  .nav:focus, button:focus, input:focus, select:focus, textarea:focus { outline-width: 7px; }
+}
+
+/* ---------- Phone < 700px: stack the top bar so the title is not squeezed ---------- */
+@media (max-width: 699px) {
+  .topbar { -webkit-flex-wrap: wrap; flex-wrap: wrap; }
+  .topbar { -webkit-flex-direction: column; flex-direction: column; -webkit-align-items: stretch; align-items: stretch; }
+  .topbar-actions { margin-top: 8px; }
+  .topbar-actions .btn { -webkit-flex: 1 1 0; flex: 1 1 0; min-width: 0; margin: 4px; padding: 10px 12px; font-size: 24px; }
+  .topbar-actions .btn { white-space: normal; }
+  .askbar, .askbar .wrap { padding-top: 12px; padding-bottom: 12px; }
+  .logo { width: 56px; height: 56px; font-size: 24px; }
+  .brand h1 { font-size: 32px; }
+  .askrow input[type="text"] { -webkit-flex-basis: 100%; flex-basis: 100%; }
+  .askrow .btn { -webkit-flex: 1 1 0; flex: 1 1 0; margin-left: 0; margin-right: 0; }
+  .askrow .mic-btn { margin-right: 12px; }
+}
+</style>
+</head>
+<body>
+
+<header class="topbar">
+  <div class="brand">
+    <div class="logo" aria-hidden="true">VS</div>
+    <div>
+      <h1>Virtual Librarian</h1>
+      <p class="sub">Valencia Shores resident companion &middot; Prototype</p>
+    </div>
+  </div>
+  <div class="topbar-actions">
+    <button type="button" class="btn btn-toggle nav" id="readAloudBtn" aria-pressed="false" title="Read screens aloud">&#128266; Read aloud: Off</button>
+    <button type="button" class="btn btn-home nav" id="homeBtn" title="Back to the Home screen">&#8962; Home</button>
+  </div>
+</header>
+
+<section class="askbar" aria-label="Ask the Librarian">
+  <label for="askInput">Ask the Librarian &mdash; type or say what you need</label>
+  <form id="askForm" class="askrow" autocomplete="off">
+    <input type="text" class="nav" id="askInput" placeholder="e.g. &ldquo;What events are coming up?&rdquo;  &ldquo;AV request&rdquo;  &ldquo;landscape&rdquo;" aria-describedby="askHint">
+    <!-- MICROPHONE: shown only when the browser supports the Web Speech API (see initSpeech) -->
+    <button type="button" class="btn mic-btn nav" id="micBtn" aria-pressed="false" hidden>&#127908; Speak</button>
+    <button type="submit" class="btn btn-primary nav" id="askGo">Go</button>
+  </form>
+  <p class="hint" id="askHint">Try: events &middot; notices &middot; AV request &middot; landscape work order &middot; directory. Arrow keys / remote move between buttons, OK/Enter selects, Back returns.</p>
+</section>
+
+<main id="main" class="wrap">
+
+  <!-- ======================= HOME ======================= -->
+  <section class="screen active" id="screen-home" data-title="Home">
+    <div class="home-grid">
+
+      <div class="home-col">
+        <div class="panel">
+          <h2><span class="icon" aria-hidden="true">&#128197;</span>Upcoming Events</h2>
+          <ul class="list" id="homeEvents"></ul>
+          <button type="button" class="more-link nav" data-go="events">See all events &rsaquo;</button>
+        </div>
+      </div>
+
+      <div class="home-col">
+        <div class="panel">
+          <h2><span class="icon" aria-hidden="true">&#128227;</span>Latest Notices</h2>
+          <ul class="list" id="homeNotices"></ul>
+          <button type="button" class="more-link nav" data-go="notices">See all notices &rsaquo;</button>
+        </div>
+      </div>
+
+      <div class="home-col">
+        <div class="panel">
+          <h2><span class="icon" aria-hidden="true">&#9889;</span>Quick Actions</h2>
+          <button type="button" class="qa nav" data-form="av">
+            <span class="qa-title">&#127908; Start AV Request form</span>
+            <span class="qa-sub">Ask the AV Team for sound, screens and microphones for your event</span>
+          </button>
+          <button type="button" class="qa qa-land nav" data-form="landscape">
+            <span class="qa-title">&#127793; Landscape work order</span>
+            <span class="qa-sub">Report a landscaping or irrigation issue</span>
+          </button>
+          <button type="button" class="qa qa-dir nav" data-go="directory">
+            <span class="qa-title">&#128270; Search directory</span>
+            <span class="qa-sub">Residents only &middot; sign-in required &middot; names and street only</span>
+          </button>
+        </div>
+      </div>
+
+    </div>
+  </section>
+
+  <!-- ======================= EVENTS ======================= -->
+  <section class="screen" id="screen-events" data-title="Upcoming Events">
+    <h2 class="screen-title">Upcoming Events</h2>
+    <p class="screen-lead">Choose an event to see details or start an AV Request for it.</p>
+    <ul class="list" id="eventsList"></ul>
+  </section>
+
+  <!-- ======================= EVENT DETAIL ======================= -->
+  <section class="screen" id="screen-event" data-title="Event">
+    <div class="card" id="eventDetail"></div>
+    <div class="form-actions">
+      <button type="button" class="btn btn-primary nav" id="eventAvBtn">Start AV Request for this event</button>
+      <button type="button" class="btn nav" data-go="events">Back to events</button>
+    </div>
+  </section>
+
+  <!-- ======================= NOTICES ======================= -->
+  <section class="screen" id="screen-notices" data-title="Notices">
+    <h2 class="screen-title">Latest Notices</h2>
+    <ul class="list" id="noticesList"></ul>
+  </section>
+
+  <section class="screen" id="screen-notice" data-title="Notice">
+    <div class="card" id="noticeDetail"></div>
+    <div class="form-actions">
+      <button type="button" class="btn nav" data-go="notices">Back to notices</button>
+    </div>
+  </section>
+
+  <!-- ======================= FORM: pre-fill ======================= -->
+  <section class="screen" id="screen-form" data-title="Form">
+    <h2 class="screen-title" id="formTitle">Form</h2>
+    <p class="screen-lead" id="formLead"></p>
+    <div class="stub-note" id="formStubNote"></div>
+    <form id="dynForm" autocomplete="off" novalidate></form>
+    <div class="form-actions">
+      <button type="button" class="btn btn-primary nav" id="reviewBtn">Review &amp; Submit</button>
+      <button type="button" class="btn nav" id="draftEmailBtn">&#9993; Draft email</button>
+      <button type="button" class="btn nav" data-action="home">Cancel</button>
+    </div>
+  </section>
+
+  <!-- ======================= RESULT: structured request ======================= -->
+  <section class="screen" id="screen-result" data-title="Request">
+    <h2 class="screen-title" id="resultTitle">Review your request</h2>
+    <div class="card answer" id="resultCard"></div>
+    <h3 style="font-size:28px;">Structured request for the Project Manager bot</h3>
+    <p class="hint" style="margin-left:0;">This is exactly what the screen would send to the VS Virtual Librarian Project Manager bot. Nothing is sent in this prototype.</p>
+    <pre class="structured" id="resultJson"></pre>
+    <div class="form-actions">
+      <button type="button" class="btn nav" id="resultBackBtn">Back to form</button>
+      <button type="button" class="btn btn-home nav" data-action="home">&#8962; Home</button>
+    </div>
+  </section>
+
+  <!-- ======================= DIRECTORY: gate ======================= -->
+  <section class="screen" id="screen-gate" data-title="Directory sign-in">
+    <div class="card gate">
+      <h2 class="screen-title" style="margin-top:0;">Directory &mdash; residents only <span class="badge badge-private">PRIVATE</span></h2>
+      <p>The resident directory is private. Please sign in to continue. On a shared TV, sign out when you are done.</p>
+      <div class="stub-note">Placeholder gate: any 4-digit PIN opens the sample directory in this prototype. Real resident sign-in (e.g. the vshores.org member login) comes later.</div>
+      <form id="gateForm" autocomplete="off">
+        <div class="field" style="padding:0;">
+          <label for="pinInput">Resident PIN</label>
+          <input type="password" inputmode="numeric" pattern="[0-9]*" maxlength="4" class="nav" id="pinInput" aria-describedby="pinMsg">
+          <p class="note" id="pinMsg" role="alert"></p>
+        </div>
+        <div class="form-actions">
+          <button type="submit" class="btn btn-primary nav">Sign in</button>
+          <button type="button" class="btn nav" data-action="home">Cancel</button>
+        </div>
+      </form>
+    </div>
+  </section>
+
+  <!-- ======================= DIRECTORY: search ======================= -->
+  <section class="screen" id="screen-directory" data-title="Directory">
+    <h2 class="screen-title">Search directory <span class="badge badge-private">PRIVATE</span></h2>
+    <p class="screen-lead">Shows resident name and street address only. Phone numbers and emails are never shown here. All listings on this preview are <span class="badge badge-example">Example data</span> &mdash; fictional households, not real residents.</p>
+    <form id="dirForm" autocomplete="off" class="askrow">
+      <div class="field" style="padding:0;-webkit-flex:1 1 320px;flex:1 1 320px;">
+        <label for="dirInput">Name or street</label>
+        <input type="text" class="nav" id="dirInput" placeholder="e.g. Meridian, or Example Lane">
+      </div>
+      <button type="submit" class="btn btn-primary nav" style="-webkit-align-self:flex-end;align-self:flex-end;">Search</button>
+      <button type="button" class="btn nav" id="dirSignOut" style="-webkit-align-self:flex-end;align-self:flex-end;">Sign out</button>
+    </form>
+    <p class="hint" id="dirCount" style="margin-left:0;"></p>
+    <ul class="list dir-results" id="dirResults"></ul>
+  </section>
+
+  <!-- ======================= LIBRARIAN ANSWER ======================= -->
+  <section class="screen" id="screen-answer" data-title="Librarian">
+    <h2 class="screen-title">The Librarian</h2>
+    <div class="card answer" id="answerCard"></div>
+    <div class="form-actions" id="answerActions"></div>
+  </section>
+
+</main>
+
+<footer class="statusbar wrap">
+  Prototype for private review only &mdash; not for demo or Board presentation until the Association&rsquo;s timing allows.
+  Items marked <span class="badge badge-real">From vshores.org</span> come from the Nov 23, 2026 site review; items marked <span class="badge badge-example">Example data</span> are placeholders.
+</footer>
+
+<div class="live" id="liveRegion" aria-live="polite"></div>
+
+<!-- =====================================================================
+     DATA
+     =====================================================================
+     Inline so the file works standalone. The same content is mirrored in
+     /data/*.json for a future live-source swap (Google Sheets / Calendar /
+     Drive). Each record carries "source": "real" or "example".
+     ===================================================================== -->
+<script>
+var VL_DATA = {
+  events: [
+    /* REAL - vshores.org Cinema Club page (members area, site survey Nov 23 2026) */
+    { id: "ev-cinema-1206", date: "2026-12-06", dateLabel: "Sunday, December 6, 2026", time: "", title: "Cinema Club: \u201cOnce Upon My Mother\u201d", location: "", club: "Cinema Club", source: "real", sourceNote: "vshores.org Cinema Club page" },
+    /* REAL - vshores.org Photography Club page */
+    { id: "ev-photo-1207", date: "2026-12-07", dateLabel: "Monday, December 7, 2026", time: "3:00 PM", title: "Photo Club Meeting", location: "Multi-Purpose Room (MPR)", club: "Photography Club", source: "real", sourceNote: "vshores.org Photography Club page" },
+    /* REAL - vshores.org Valencia Valentines page */
+    { id: "ev-valentines-1211", date: "2026-12-11", dateLabel: "Friday, December 11, 2026", time: "", title: "Valencia Valentines Holiday Party", location: "", club: "Valencia Valentines", source: "real", sourceNote: "vshores.org Valencia Valentines page" },
+    /* REAL - vshores.org Kabbalah page: meeting dates Dec 13 & 27, SCCRM 10-11:30 am */
+    { id: "ev-kabbalah-1213", date: "2026-12-13", dateLabel: "Sunday, December 13, 2026", time: "10:00 \u2013 11:30 AM", title: "Kabbalah Meeting", location: "Social Club Classroom (SCCRM)", club: "Kabbalah", source: "real", sourceNote: "vshores.org Kabbalah page" },
+    /* REAL - vshores.org Men's Club page */
+    { id: "ev-mens-1220", date: "2026-12-20", dateLabel: "Sunday, December 20, 2026", time: "8:45 AM", title: "Men\u2019s Club Breakfast Meeting", location: "Social Hall", club: "Men\u2019s Club", source: "real", sourceNote: "vshores.org Men\u2019s Club page", desc: "Speaker: Dr. Kevin Wagner, FAU Associate Dean and Professor." },
+    /* REAL standing notice: Board meets 4th Thursday 7-9 pm Social Hall. Date computed (4th Thursday of Dec 2026 = Dec 24).
+       The recorded-meetings list mentions a "December 16th Board Meeting" - confirm. */
+    { id: "ev-bod-1224", date: "2026-12-24", dateLabel: "Thursday, December 24, 2026", time: "7:00 \u2013 9:00 PM", title: "Board of Directors Meeting", location: "Social Hall", club: "HOA", source: "real", sourceNote: "vshores.org Notices: \u201cThe Board of Directors meets every month on the fourth Thursday\u2026\u201d (date computed - confirm)" },
+    /* REAL - Kabbalah page */
+    { id: "ev-kabbalah-1227", date: "2026-12-27", dateLabel: "Sunday, December 27, 2026", time: "10:00 \u2013 11:30 AM", title: "Kabbalah Meeting", location: "Social Club Classroom (SCCRM)", club: "Kabbalah", source: "real", sourceNote: "vshores.org Kabbalah page" }
+  ],
+
+  notices: [
+    /* REAL - vshores.org homepage Notices block */
+    { id: "nt-bod", title: "Board of Directors meetings", body: "The Board of Directors meets every month on the fourth Thursday from 7pm to 9pm in the Social Hall. Check the Calendar for any changes.", source: "real", sourceNote: "vshores.org homepage - Notices" },
+    /* REAL titles from the vshores.org homepage Notices list (links to PDFs / pages) */
+    { id: "nt-rules", title: "2026 Updated Rules, Regulations and Community Standards", body: "The updated Rules, Regulations and Community Standards document is posted on vshores.org under Notices.", source: "real", sourceNote: "vshores.org homepage - Notices" },
+    { id: "nt-roof", title: "HOA Approved Roof Colors \u2013 2026", body: "The list of HOA approved roof colors for 2026 is posted on vshores.org under Notices.", source: "real", sourceNote: "vshores.org homepage - Notices" },
+    { id: "nt-court", title: "Court Conditions", body: "Current tennis and pickleball court conditions are posted on vshores.org.", source: "real", sourceNote: "vshores.org homepage - Notices" },
+    { id: "nt-hotwire", title: "Hotwire Troubleshooting Hints", body: "Troubleshooting tips for Hotwire internet and TV service are posted on vshores.org.", source: "real", sourceNote: "vshores.org homepage - Notices" },
+    /* EXAMPLE */
+    { id: "nt-example-1", title: "Holiday office hours", body: "Example notice: the Association office holiday hours would appear here.", source: "example", sourceNote: "Example data" }
+  ],
+
+  /* DIRECTORY - EXAMPLE DATA only. Fictional households on a made-up street.
+     No real resident names or addresses. Labeled "Example data" on screen. */
+  directory: [
+    { name: "Alex & Jordan Meridian", address: "12 Example Lane", source: "example" },
+    { name: "Kit Harbor", address: "24 Example Lane", source: "example" },
+    { name: "Riley & Cameron Shore", address: "36 Example Lane", source: "example" },
+    { name: "Quinn Lakeside", address: "48 Example Lane", source: "example" },
+    { name: "Sage & Emery Bayside", address: "60 Example Lane", source: "example" },
+    { name: "Wren Cedar", address: "72 Example Lane", source: "example" },
+    { name: "Avery Palmetto", address: "84 Example Lane", source: "example" },
+    { name: "Drew & Remy Seaglass", address: "96 Example Lane", source: "example" }
+  ],
+
+  /* Signed-in resident for this preview: Nate's name is kept so the pre-fill is familiar.
+     Street address is a placeholder, not his real address. */
+  resident: { name: "Nathan Schnurman", address: "(property address – example only)", email: "" },
+
+  /* AV Request fields follow the revised spec v3 (Nov 23 2026):
+     quantities not checkboxes; Type of Activity drop-down; shared room list; outside performer Yes/No. */
+  forms: {
+    av: {
+      id: "VS-AV-REQUEST-2026",
+      title: "AV Request Form",
+      lead: "Request sound, screens, microphones and AV crew support for a club or organization event.",
+      specNote: "Fields follow the AV Request revised specification v3 (draft for stakeholder review). Equipment package counts are still to be set with the AV Team.",
+      fields: [
+        { key: "event", label: "Calendar event (optional)", type: "select", options: ["(none \u2013 fill in by hand)"], fromEvents: true, note: "Pick a published event to fill in the club, date and location." },
+        { key: "club", label: "Club / Organization Name", type: "text", required: true },
+        { key: "date", label: "Date of Activity", type: "date", required: true, half: true },
+        { key: "type", label: "Type of Activity", type: "select", required: true, half: true,
+          options: ["Board/HOA meeting", "Bingo", "Lecture / presentation", "Performance / show", "Dance / party", "Club meeting", "Other"] },
+        { key: "start", label: "Time Activity Begins", type: "time", required: true, half: true },
+        { key: "end", label: "Time Activity Ends", type: "time", required: true, half: true },
+        { key: "location", label: "Location", type: "select", required: true,
+          options: ["Social Hall", "Multi-Purpose Room", "Card Rooms", "Classroom", "Social Club Classroom", "Athletic Club Classroom", "Aerobics Room", "Athletic Club Pool", "Other / not listed"],
+          note: "Shared room list from spec v3. Some room-code mappings (CRDS, CLS) still need confirming." },
+        { key: "presenter", label: "Presenter\u2019s Name", type: "text", required: true, half: true },
+        { key: "presenterPhone", label: "Presenter\u2019s Telephone #", type: "tel", required: true, half: true },
+        { key: "outside", label: "Are you bringing an outside performer or AV professional?", type: "yesno", required: true },
+        { key: "outsideName", label: "Audio/Video Professional \u2013 Name", type: "text", half: true, showIf: { key: "outside", value: "Yes" } },
+        { key: "outsideContact", label: "Audio/Video Professional \u2013 Phone/Email", type: "text", half: true, showIf: { key: "outside", value: "Yes" } },
+        { key: "micWireless", label: "Microphones \u2013 Wireless (handheld)", type: "qty", half: true },
+        { key: "micHeadset", label: "Microphones \u2013 Headset", type: "qty", half: true },
+        { key: "screen", label: "Screen", type: "multi", options: ["Front", "Side", "All Three"] },
+        { key: "dvd", label: "DVD Player", type: "qty", half: true },
+        { key: "cameras", label: "Video Cameras", type: "qty", half: true },
+        { key: "laptopVS", label: "Laptop Computer (VS Supplied)", type: "qty", half: true },
+        { key: "pc", label: "Personal Computer \u2013 PC (no tablets)", type: "qty", half: true },
+        { key: "mac", label: "Personal Computer \u2013 Mac (no tablets)", type: "qty", half: true },
+        { key: "lights", label: "Spotlights and/or Stage Lights", type: "qty", half: true },
+        { key: "mixer", label: "Sound Mixing Equipment", type: "qty", half: true },
+        { key: "monitors", label: "Sound Monitors", type: "qty", half: true },
+        { key: "cords", label: "Extension Cords \u2013 Number Needed", type: "qty", half: true },
+        { key: "media", label: "Presentation media", type: "multi", options: ["Thumb (Flash) Drive", "CD/DVD Disc"] },
+        { key: "responsible", label: "Person Responsible for this activity", type: "text", required: true, half: true },
+        { key: "responsibleTitle", label: "Title", type: "text", required: true, half: true },
+        { key: "additional", label: "Additional Information", type: "textarea", note: "Becomes the shared, append-only notes log (originating party, Social Director, AV Officer)." }
+      ],
+      approvals: "Both the Social Director and an AV Officer must approve."
+    },
+
+    /* Landscape work order: the vshores.org online form (work-orders/?view=usersubmit&cat=1)
+       has Name, Email and a single "Request" text box. */
+    landscape: {
+      id: "VS-LANDSCAPE-WORK-ORDER",
+      title: "Landscape Work Order",
+      lead: "Report a landscaping or irrigation issue for the Association / landscape contractor.",
+      specNote: "Matches the vshores.org online Landscape Work Order: Name, Email, Request.",
+      fields: [
+        { key: "name", label: "Name", type: "text", required: true, half: true, prefillResident: "name" },
+        { key: "email", label: "Email", type: "email", required: true, half: true, prefillResident: "email" },
+        { key: "address", label: "Property address (optional)", type: "text", prefillResident: "address" },
+        { key: "request", label: "Request", type: "textarea", required: true, note: "Describe the problem and where it is, e.g. \u201cSprinkler head broken by the sidewalk in front of the house.\u201d" }
+      ]
+    }
+  }
+};
+</script>
+
+<!-- =====================================================================
+     APP
+     ===================================================================== -->
+<script>
+(function () {
+  "use strict";
+
+  /* ---------------- small helpers (ES5) ---------------- */
+  function $(id) { return document.getElementById(id); }
+  function each(list, fn) { for (var i = 0; i < list.length; i++) { fn(list[i], i); } }
+  function esc(s) {
+    return String(s == null ? "" : s).replace(/&/g, "&amp;").replace(/</g, "&lt;")
+      .replace(/>/g, "&gt;").replace(/"/g, "&quot;");
+  }
+  function badge(src) {
+    return src === "real"
+      ? '<span class="badge badge-real">From vshores.org</span>'
+      : '<span class="badge badge-example">Example data</span>';
+  }
+  function announce(text) { $("liveRegion").textContent = text; }
+  function indexOfEl(list, el) { for (var i = 0; i < list.length; i++) { if (list[i] === el) { return i; } } return -1; }
+
+  /* =====================================================================
+     INTEGRATION STUBS - VS Virtual Librarian Project Manager bot
+     Agent id: 65185627-2e84-42e3-a046-ec7732266d5f
+
+     Later these will call the PM bot, which:
+       - requestPrefillFromPM: returns suggested field values for a form
+         (from the resident's profile, a chosen calendar event, the last
+         approved request for a recurring event, or event-type packages)
+       - draftEmailViaPM:      prepares an email to the right HOA *role*
+         inbox (role directory) with the filled form; saved as a Gmail
+         draft for the resident to review and send. Never auto-sent.
+     For now they return a local sample and the structured request that
+     WOULD be sent.
+     ===================================================================== */
+  var PM_BOT_AGENT_ID = "65185627-2e84-42e3-a046-ec7732266d5f";
+
+  function buildPMRequest(action, formType, context) {
+    return {
+      to_agent: { name: "VS Virtual Librarian Project Manager", id: PM_BOT_AGENT_ID },
+      action: action,                 /* "prefill_form" | "draft_email" | "submit_for_review" | "answer_question" */
+      form_type: formType || null,    /* "av" | "landscape" */
+      requested_by: VL_DATA.resident.name,
+      context: context || {},
+      created_at: new Date().toISOString(),
+      prototype: true
+    };
+  }
+
+  function requestPrefillFromPM(formType, context) {
+    var request = buildPMRequest("prefill_form", formType, context);
+    /* TODO: replace with a real call to the PM bot / answer service. */
+    var sample = {};
+    if (formType === "landscape") {
+      sample.name = VL_DATA.resident.name;
+      sample.address = VL_DATA.resident.address;
+      if (VL_DATA.resident.email) { sample.email = VL_DATA.resident.email; }
+      if (context && context.query && !/^(a |the )?(landscape|landscaping|work order)( work order)?[\s\?\.!]*$/i.test(context.query)) {
+        sample.request = context.query;
+      }
+    }
+    if (formType === "av") {
+      sample.responsible = VL_DATA.resident.name;
+      sample.outside = "No";
+      if (context && context.event) {
+        var ev = context.event;
+        sample.event = ev.id;
+        sample.club = ev.club || "";
+        sample.date = ev.date || "";
+        sample.location = mapLocation(ev.location);
+      }
+    }
+    return { request: request, prefill: sample, source: "local sample prefill (PM bot not connected)" };
+  }
+
+  function draftEmailViaPM(formType, values) {
+    var request = buildPMRequest("draft_email", formType, { fields: values });
+    /* TODO: PM bot drafts the email (Gmail draft) to the role inbox. Recipient TBD per form. */
+    var form = VL_DATA.forms[formType];
+    var lines = [];
+    each(form.fields, function (f) {
+      var v = values[f.key];
+      if (v === undefined || v === "" || v === 0 || (v instanceof Array && !v.length)) { return; }
+      if (v instanceof Array) { v = v.join(", "); }
+      lines.push(f.label + ": " + v);
+    });
+    return {
+      request: request,
+      draft: {
+        to: "(HOA role inbox - to be confirmed)",
+        subject: form.title + (values.date ? " - " + values.date : ""),
+        body: "Hello,\n\nPlease find my " + form.title + " below.\n\n" + lines.join("\n") + "\n\nThank you,\n" + (values.responsible || values.name || VL_DATA.resident.name)
+      }
+    };
+  }
+
+  function mapLocation(loc) {
+    if (!loc) { return ""; }
+    var l = loc.toLowerCase();
+    if (l.indexOf("social hall") >= 0) { return "Social Hall"; }
+    if (l.indexOf("multi-purpose") >= 0 || l.indexOf("multi purpose") >= 0) { return "Multi-Purpose Room"; }
+    if (l.indexOf("social club classroom") >= 0) { return "Social Club Classroom"; }
+    if (l.indexOf("athletic club classroom") >= 0) { return "Athletic Club Classroom"; }
+    if (l.indexOf("aerobics") >= 0) { return "Aerobics Room"; }
+    if (l.indexOf("card room") >= 0) { return "Card Rooms"; }
+    return "";
+  }
+
+  /* =====================================================================
+     NAVIGATION between screens + history for Back
+     ===================================================================== */
+  var historyStack = [];
+  var current = "home";
+
+  function showScreen(name, pushHistory) {
+    if (pushHistory !== false && current && current !== name) { historyStack.push(current); }
+    each(document.querySelectorAll(".screen"), function (s) { s.className = s.className.replace(/\s*active/g, ""); });
+    var el = $("screen-" + name);
+    if (!el) { name = "home"; el = $("screen-home"); }
+    el.className += " active";
+    current = name;
+    window.scrollTo(0, 0);
+    announce(el.getAttribute("data-title"));
+    setTimeout(function () {
+      var target = null;
+      if (name === "gate") { target = $("pinInput"); }
+      else if (name === "directory") { target = $("dirInput"); }
+      else { target = firstFocusable(el); }
+      if (target) { try { target.focus(); } catch (e) {} }
+      readScreenAloud(el);
+    }, 30);
+  }
+
+  function goBack() {
+    if (historyStack.length) {
+      var prev = historyStack.pop();
+      while (prev === "gate" && directorySignedIn && historyStack.length) { prev = historyStack.pop(); }
+      if (prev === "gate") { prev = "home"; }
+      showScreen(prev, false);
+    } else if (current !== "home") {
+      showScreen("home", false);
+    }
+  }
+
+  function goHome() {
+    historyStack = [];
+    $("askInput").value = "";
+    showScreen("home", false);
+    readAloudText("Home");
+  }
+
+  /* =====================================================================
+     D-PAD / ARROW-KEY NAVIGATION (spatial)
+     ===================================================================== */
+  var FOCUSABLE = 'button, input, select, textarea, a[href], [tabindex="0"]';
+
+  function isVisible(el) {
+    if (el.disabled) { return false; }
+    var r = el.getBoundingClientRect();
+    if (r.width === 0 || r.height === 0) { return false; }
+    var p = el;
+    while (p && p !== document.body) {
+      if (p.hidden) { return false; }
+      var st = window.getComputedStyle(p);
+      if (st.display === "none" || st.visibility === "hidden") { return false; }
+      p = p.parentNode;
+    }
+    return true;
+  }
+  function focusables() {
+    var out = [];
+    each(document.querySelectorAll(FOCUSABLE), function (el) { if (isVisible(el)) { out.push(el); } });
+    return out;
+  }
+  function firstFocusable(container) {
+    var list = container.querySelectorAll(FOCUSABLE);
+    for (var i = 0; i < list.length; i++) { if (isVisible(list[i])) { return list[i]; } }
+    return null;
+  }
+  function center(r) { return { x: (r.left + r.right) / 2, y: (r.top + r.bottom) / 2 }; }
+
+  function moveFocus(dir) {
+    var cur = document.activeElement;
+    var list = focusables();
+    if (!cur || cur === document.body || indexOfEl(list, cur) < 0) {
+      if (list.length) { list[0].focus(); }
+      return;
+    }
+    var cr = cur.getBoundingClientRect();
+    var cc = center(cr);
+    var best = null, bestScore = Infinity;
+    each(list, function (el) {
+      if (el === cur) { return; }
+      var r = el.getBoundingClientRect();
+      var c = center(r);
+      var dx = c.x - cc.x, dy = c.y - cc.y;
+      var primary = 0, secondary = 0, ok = false;
+      if (dir === "left")  { ok = r.right <= cr.left + 4 || c.x < cc.x - 10; primary = -dx; secondary = Math.abs(dy); }
+      if (dir === "right") { ok = r.left >= cr.right - 4 || c.x > cc.x + 10; primary = dx;  secondary = Math.abs(dy); }
+      if (dir === "up")    { ok = r.bottom <= cr.top + 4 || c.y < cc.y - 10; primary = -dy; secondary = Math.abs(dx); }
+      if (dir === "down")  { ok = r.top >= cr.bottom - 4 || c.y > cc.y + 10; primary = dy;  secondary = Math.abs(dx); }
+      if (!ok || primary <= 0) { return; }
+      var score = primary + secondary * 2.5;   /* prefer same row / column */
+      if (score < bestScore) { bestScore = score; best = el; }
+    });
+    if (best) {
+      best.focus();
+      scrollHeaderSafe(best);
+    }
+  }
+
+  /* Keep the focused control visible, but if it sits near the top, scroll all the way up
+     so the title bar and Home button stay on screen. */
+  function scrollHeaderSafe(el) {
+    var r = el.getBoundingClientRect();
+    var header = document.querySelector(".topbar");
+    var hh = header ? header.offsetHeight : 0;
+    if (r.top < hh + 160) { window.scrollTo(0, 0); return; }
+    if (el.scrollIntoView) { try { el.scrollIntoView({ block: "nearest" }); } catch (e) { el.scrollIntoView(false); } }
+  }
+
+  function isTextEntry(el) {
+    if (!el) { return false; }
+    if (el.tagName === "TEXTAREA") { return true; }
+    if (el.tagName === "INPUT") {
+      var t = (el.getAttribute("type") || "text").toLowerCase();
+      return t === "text" || t === "password" || t === "email" || t === "tel" || t === "search" || t === "number";
+    }
+    return false;
+  }
+
+  document.addEventListener("keydown", function (e) {
+    var key = e.key || "";
+    var code = e.keyCode;
+    var active = document.activeElement;
+
+    /* Back: Escape, Backspace (outside text boxes), or TV-remote Back key codes (10009 Tizen/VIDAA-style, 461 webOS) */
+    var isBack = key === "Escape" || code === 27 || code === 10009 || code === 461 ||
+                 ((key === "Backspace" || code === 8) && !isTextEntry(active));
+    if (isBack) {
+      if (e.preventDefault) { e.preventDefault(); }
+      if (current === "home") { announce("You are on the Home screen"); }
+      else { goBack(); }
+      return;
+    }
+
+    var dir = null;
+    if (key === "ArrowLeft" || code === 37) { dir = "left"; }
+    if (key === "ArrowRight" || code === 39) { dir = "right"; }
+    if (key === "ArrowUp" || code === 38) { dir = "up"; }
+    if (key === "ArrowDown" || code === 40) { dir = "down"; }
+    if (!dir) { return; }
+
+    /* Inside a text box, left/right move the text cursor; up/down leave the box. */
+    if (isTextEntry(active) && (dir === "left" || dir === "right")) { return; }
+    /* A focused <select>: Left/Right change the chosen option (TV remotes have no
+       easy way to open a drop-down); Up/Down move focus to the next control. */
+    if (active && active.tagName === "SELECT" && (dir === "left" || dir === "right")) {
+      var n = active.options.length;
+      var i = active.selectedIndex + (dir === "right" ? 1 : -1);
+      if (i >= 0 && i < n) {
+        active.selectedIndex = i;
+        var evt;
+        try { evt = new Event("change", { bubbles: true }); } catch (err) { evt = document.createEvent("HTMLEvents"); evt.initEvent("change", true, false); }
+        active.dispatchEvent(evt);
+      }
+      if (e.preventDefault) { e.preventDefault(); }
+      return;
+    }
+    /* Move focus to the nearest visible control in that direction. If focus was lost
+       (e.g. after a screen change), start again from the first control. */
+    if (!active || active === document.body) {
+      var scr = document.querySelector(".screen.active");
+      var f = scr ? firstFocusable(scr) : null;
+      if (f) { f.focus(); if (e.preventDefault) { e.preventDefault(); } return; }
+    }
+    if (e.preventDefault) { e.preventDefault(); }
+    moveFocus(dir);
+  }, false);
+
+  /* =====================================================================
+     READ ALOUD (speechSynthesis) - optional toggle
+     ===================================================================== */
+  var readAloud = false;
+  function readAloudText(text) {
+    if (!readAloud || !window.speechSynthesis || !text) { return; }
+    try {
+      window.speechSynthesis.cancel();
+      var u = new SpeechSynthesisUtterance(text);
+      u.rate = 0.95;
+      window.speechSynthesis.speak(u);
+    } catch (e) {}
+  }
+  function readScreenAloud(el) {
+    if (!readAloud) { return; }
+    var t = el.getAttribute("data-title") || "";
+    var lead = el.querySelector(".spoken") || el.querySelector(".screen-lead");
+    if (lead) { t += ". " + lead.textContent; }
+    readAloudText(t);
+  }
+  $("readAloudBtn").addEventListener("click", function () {
+    readAloud = !readAloud;
+    this.setAttribute("aria-pressed", readAloud ? "true" : "false");
+    this.innerHTML = readAloud ? "&#128266; Read aloud: On" : "&#128266; Read aloud: Off";
+    if (readAloud) { readAloudText("Read aloud is on"); }
+    else if (window.speechSynthesis) { window.speechSynthesis.cancel(); }
+  });
+
+  /* =====================================================================
+     MICROPHONE - Web Speech API hook
+     ---------------------------------------------------------------------
+     SPEECH-TO-TEXT HOOK:
+       - Browsers with SpeechRecognition (Chrome / Edge / Android): used directly.
+       - TV browsers (Hisense VIDAA) usually lack it: the mic button stays
+         hidden and typing is used.
+       - To plug in a remote's mic or a server-side STT later, implement
+         RemoteSTT = { start: function (onResult) {...} } below; it is used
+         automatically when the Web Speech API is missing.
+     ===================================================================== */
+  var RemoteSTT = null;
+
+  (function initSpeech() {
+    var SR = window.SpeechRecognition || window.webkitSpeechRecognition;
+    var mic = $("micBtn");
+    if (!SR && !RemoteSTT) { return; }   /* no speech support: keep mic hidden */
+    mic.hidden = false;
+    var rec = null, listening = false;
+
+    function onText(text) {
+      $("askInput").value = text;
+      handleQuery(text);
+    }
+    mic.addEventListener("click", function () {
+      if (listening) { if (rec) { rec.stop(); } return; }
+      if (!SR && RemoteSTT) { RemoteSTT.start(onText); return; }
+      rec = new SR();
+      rec.lang = "en-US";
+      rec.interimResults = false;
+      rec.onstart = function () { listening = true; mic.className += " listening"; mic.setAttribute("aria-pressed", "true"); mic.innerHTML = "&#127908; Listening\u2026"; };
+      rec.onresult = function (ev) { onText(ev.results[0][0].transcript); };
+      rec.onerror = function () { announce("Sorry, I could not hear that. Please type instead."); };
+      rec.onend = function () { listening = false; mic.className = mic.className.replace(/\s*listening/g, ""); mic.setAttribute("aria-pressed", "false"); mic.innerHTML = "&#127908; Speak"; };
+      try { rec.start(); } catch (e) {}
+    });
+  })();
+
+  /* =====================================================================
+     RENDERING: events & notices
+     ===================================================================== */
+  function findEvent(id) {
+    for (var i = 0; i < VL_DATA.events.length; i++) { if (VL_DATA.events[i].id === id) { return VL_DATA.events[i]; } }
+    return null;
+  }
+  function findNotice(id) {
+    for (var i = 0; i < VL_DATA.notices.length; i++) { if (VL_DATA.notices[i].id === id) { return VL_DATA.notices[i]; } }
+    return null;
+  }
+  function upcomingEvents() {
+    /* Show events from today onward; if none, show all (so the prototype is never empty) */
+    var today = new Date(); today.setHours(0, 0, 0, 0);
+    var list = [], all = VL_DATA.events.slice().sort(function (a, b) { return a.date < b.date ? -1 : 1; });
+    each(all, function (ev) {
+      var p = ev.date.split("-");
+      var d = new Date(+p[0], +p[1] - 1, +p[2]);
+      if (d >= today) { list.push(ev); }
+    });
+    return list.length ? list : all;
+  }
+
+  function eventItemHTML(ev) {
+    var when = ev.dateLabel + (ev.time ? " \u00b7 " + ev.time : "");
+    return '<li><button type="button" class="item nav" data-event="' + esc(ev.id) + '">' +
+      '<span class="when">' + esc(when) + '</span>' +
+      '<span class="what">' + esc(ev.title) + '</span>' +
+      (ev.location ? '<span class="where">&#128205; ' + esc(ev.location) + '</span>' : '') +
+      '<span class="src">' + badge(ev.source) + '</span>' +
+      '</button></li>';
+  }
+  function noticeItemHTML(n) {
+    return '<li><button type="button" class="item nav" data-notice="' + esc(n.id) + '">' +
+      '<span class="what">' + esc(n.title) + '</span>' +
+      '<span class="where">' + esc(n.body.length > 110 ? n.body.slice(0, 107) + "\u2026" : n.body) + '</span>' +
+      '<span class="src">' + badge(n.source) + '</span>' +
+      '</button></li>';
+  }
+
+  function renderLists() {
+    var evs = upcomingEvents();
+    var homeEv = "", allEv = "";
+    each(evs, function (ev, i) { allEv += eventItemHTML(ev); if (i < 3) { homeEv += eventItemHTML(ev); } });
+    $("homeEvents").innerHTML = homeEv;
+    $("eventsList").innerHTML = allEv;
+
+    var homeNt = "", allNt = "";
+    each(VL_DATA.notices, function (n, i) { allNt += noticeItemHTML(n); if (i < 3) { homeNt += noticeItemHTML(n); } });
+    $("homeNotices").innerHTML = homeNt;
+    $("noticesList").innerHTML = allNt;
+  }
+
+  function openEvent(id) {
+    var ev = findEvent(id);
+    if (!ev) { return; }
+    $("eventDetail").innerHTML =
+      '<p style="color:#ffd400;font-weight:bold;">' + esc(ev.dateLabel) + (ev.time ? " \u00b7 " + esc(ev.time) : "") + '</p>' +
+      '<h3>' + esc(ev.title) + ' ' + badge(ev.source) + '</h3>' +
+      (ev.location ? '<p>&#128205; ' + esc(ev.location) + '</p>' : '') +
+      (ev.desc ? '<p>' + esc(ev.desc) + '</p>' : '') +
+      '<p style="color:#bdbdbd;font-size:20px;">Source: ' + esc(ev.sourceNote) + '</p>';
+    $("eventAvBtn").setAttribute("data-av-event", ev.id);
+    showScreen("event");
+  }
+  function openNotice(id) {
+    var n = findNotice(id);
+    if (!n) { return; }
+    $("noticeDetail").innerHTML =
+      '<h3>' + esc(n.title) + ' ' + badge(n.source) + '</h3>' +
+      '<p style="font-size:1.15em;">' + esc(n.body) + '</p>' +
+      '<p style="color:#bdbdbd;font-size:20px;">Source: ' + esc(n.sourceNote) + '</p>';
+    showScreen("notice");
+  }
+
+  /* =====================================================================
+     FORMS (data-driven renderer)
+     ===================================================================== */
+  var currentForm = null;       /* "av" | "landscape" */
+  var formValues = { av: {}, landscape: {} };
+
+  function openForm(formType, context) {
+    var form = VL_DATA.forms[formType];
+    if (!form) { return; }
+    currentForm = formType;
+    var pf = requestPrefillFromPM(formType, context || {});
+    formValues[formType] = {};
+    each(form.fields, function (f) {
+      if (f.type === "multi") { formValues[formType][f.key] = []; }
+      else if (f.type === "qty") { formValues[formType][f.key] = 0; }
+      else { formValues[formType][f.key] = ""; }
+    });
+    var pre = [];
+    for (var k in pf.prefill) {
+      if (pf.prefill.hasOwnProperty(k)) {
+        formValues[formType][k] = pf.prefill[k];
+        if (pf.prefill[k] !== "") { pre.push(k); }
+      }
+    }
+    formValues[formType].__prefilledKeys = pre;
+
+    $("formTitle").textContent = form.title;
+    $("formLead").textContent = form.lead;
+    $("formStubNote").innerHTML = "Pre-filled by: <strong>" + esc(pf.source) + "</strong>. " + esc(form.specNote) +
+      " Nothing is submitted to the HOA from this prototype.";
+    renderForm(formType);
+    showScreen("form");
+  }
+
+  function renderForm(formType) {
+    var form = VL_DATA.forms[formType];
+    var vals = formValues[formType];
+    var html = '<div class="form-grid">';
+    each(form.fields, function (f) {
+      var hidden = (f.showIf && vals[f.showIf.key] !== f.showIf.value);
+      var pre = vals.__prefilledKeys && vals.__prefilledKeys.indexOf(f.key) >= 0;
+      html += '<div class="field' + (f.half ? " half" : "") + (pre ? " prefilled" : "") + '" data-field="' + esc(f.key) + '"' + (hidden ? " hidden" : "") + '>';
+      var labelText = esc(f.label) + (f.required ? ' <span class="req" title="required">*</span>' : "") + (pre ? ' <span class="prefill-tag">Pre-filled</span>' : "");
+      var id = "f_" + formType + "_" + f.key;
+
+      if (f.type === "text" || f.type === "tel" || f.type === "email" || f.type === "date" || f.type === "time") {
+        html += '<label for="' + id + '">' + labelText + '</label>' +
+                '<input type="' + f.type + '" class="nav" id="' + id + '" data-key="' + esc(f.key) + '" value="' + esc(vals[f.key]) + '">';
+      } else if (f.type === "textarea") {
+        html += '<label for="' + id + '">' + labelText + '</label>' +
+                '<textarea class="nav" id="' + id + '" data-key="' + esc(f.key) + '">' + esc(vals[f.key]) + '</textarea>';
+      } else if (f.type === "select") {
+        html += '<label for="' + id + '">' + labelText + '</label><select class="nav" id="' + id + '" data-key="' + esc(f.key) + '">';
+        if (f.fromEvents) {
+          html += '<option value="">(none \u2013 fill in by hand)</option>';
+          each(VL_DATA.events, function (ev) {
+            html += '<option value="' + esc(ev.id) + '"' + (vals[f.key] === ev.id ? " selected" : "") + '>' + esc(ev.dateLabel.replace(/, \d{4}$/, "") + " \u2013 " + ev.title) + '</option>';
+          });
+        } else {
+          html += '<option value="">Choose\u2026</option>';
+          each(f.options, function (o) {
+            html += '<option value="' + esc(o) + '"' + (vals[f.key] === o ? " selected" : "") + '>' + esc(o) + '</option>';
+          });
+        }
+        html += '</select>';
+      } else if (f.type === "yesno") {
+        html += '<span class="group-label" id="' + id + '_l">' + labelText + '</span><div class="choices" role="radiogroup" aria-labelledby="' + id + '_l">';
+        each(["Yes", "No"], function (o) {
+          html += '<button type="button" class="choice nav" role="radio" data-key="' + esc(f.key) + '" data-value="' + o + '" aria-checked="' + (vals[f.key] === o ? "true" : "false") + '">' + o + '</button>';
+        });
+        html += '</div>';
+      } else if (f.type === "multi") {
+        html += '<span class="group-label" id="' + id + '_l">' + labelText + '</span><div class="choices" role="group" aria-labelledby="' + id + '_l">';
+        each(f.options, function (o) {
+          var on = vals[f.key] && vals[f.key].indexOf(o) >= 0;
+          html += '<button type="button" class="choice nav" data-key="' + esc(f.key) + '" data-value="' + esc(o) + '" data-multi="1" aria-pressed="' + (on ? "true" : "false") + '">' + esc(o) + '</button>';
+        });
+        html += '</div>';
+      } else if (f.type === "qty") {
+        html += '<span class="group-label" id="' + id + '_l">' + labelText + '</span><div class="stepper" role="group" aria-labelledby="' + id + '_l">' +
+          '<button type="button" class="btn nav" data-step="-1" data-key="' + esc(f.key) + '" aria-label="Fewer: ' + esc(f.label) + '">&minus;</button>' +
+          '<span class="val" aria-live="polite">' + (vals[f.key] || 0) + '</span>' +
+          '<button type="button" class="btn nav" data-step="1" data-key="' + esc(f.key) + '" aria-label="More: ' + esc(f.label) + '">+</button>' +
+          '</div>';
+      }
+      if (f.note) { html += '<p class="note">' + esc(f.note) + '</p>'; }
+      html += '</div>';
+    });
+    html += '</div>';
+    if (form.approvals) { html += '<p class="hint" style="margin-left:0;">' + esc(form.approvals) + '</p>'; }
+    $("dynForm").innerHTML = html;
+  }
+
+  function syncField(t) {
+    var key = t.getAttribute && t.getAttribute("data-key");
+    if (key && currentForm && (t.tagName === "INPUT" || t.tagName === "TEXTAREA" || t.tagName === "SELECT")) {
+      formValues[currentForm][key] = t.value;
+      return key;
+    }
+    return null;
+  }
+  $("dynForm").addEventListener("input", function (e) { syncField(e.target); });
+  $("dynForm").addEventListener("change", function (e) {
+    var key = syncField(e.target);
+    if (key === "event") { applyEventToAV(e.target.value); }
+  });
+  $("dynForm").addEventListener("click", function (e) {
+    var b = e.target;
+    while (b && b !== this && b.tagName !== "BUTTON") { b = b.parentNode; }
+    if (!b || b.tagName !== "BUTTON" || !currentForm) { return; }
+    var key = b.getAttribute("data-key");
+    var vals = formValues[currentForm];
+    if (b.hasAttribute("data-step")) {
+      var n = (parseInt(vals[key], 10) || 0) + parseInt(b.getAttribute("data-step"), 10);
+      if (n < 0) { n = 0; }
+      vals[key] = n;
+      b.parentNode.querySelector(".val").textContent = n;
+      return;
+    }
+    if (b.getAttribute("data-multi")) {
+      var arr = vals[key] || [];
+      var v = b.getAttribute("data-value");
+      var i = arr.indexOf(v);
+      if (i >= 0) { arr.splice(i, 1); } else { arr.push(v); }
+      vals[key] = arr;
+      b.setAttribute("aria-pressed", i >= 0 ? "false" : "true");
+      return;
+    }
+    if (b.getAttribute("role") === "radio") {
+      vals[key] = b.getAttribute("data-value");
+      each(b.parentNode.querySelectorAll(".choice"), function (c) { c.setAttribute("aria-checked", c === b ? "true" : "false"); });
+      each(VL_DATA.forms[currentForm].fields, function (f) {
+        if (f.showIf && f.showIf.key === key) {
+          var wrap = $("dynForm").querySelector('[data-field="' + f.key + '"]');
+          if (wrap) { wrap.hidden = vals[key] !== f.showIf.value; }
+        }
+      });
+    }
+  });
+
+  function applyEventToAV(eventId) {
+    var ev = findEvent(eventId);
+    if (currentForm !== "av") { return; }
+    var vals = formValues.av;
+    if (!ev) { vals.event = ""; return; }
+    vals.club = ev.club || vals.club;
+    vals.date = ev.date || vals.date;
+    var loc = mapLocation(ev.location);
+    if (loc) { vals.location = loc; }
+    vals.event = eventId;
+    vals.__prefilledKeys = ["event", "club", "date"].concat(loc ? ["location"] : []);
+    renderForm("av");
+    var sel = $("f_av_event");
+    if (sel) { try { sel.focus({ preventScroll: true }); } catch (e) { sel.focus(); } }
+    announce("Filled in from " + ev.title);
+  }
+
+  function collectMissing(formType) {
+    var missing = [];
+    each(VL_DATA.forms[formType].fields, function (f) {
+      if (!f.required) { return; }
+      if (f.showIf && formValues[formType][f.showIf.key] !== f.showIf.value) { return; }
+      var v = formValues[formType][f.key];
+      if (v === undefined || v === "") { missing.push(f.label); }
+    });
+    return missing;
+  }
+
+  function cleanValues(formType) {
+    var out = {};
+    var vals = formValues[formType];
+    each(VL_DATA.forms[formType].fields, function (f) {
+      if (f.showIf && vals[f.showIf.key] !== f.showIf.value) { return; }
+      var v = vals[f.key];
+      if (f.key === "event" && v) { var ev = findEvent(v); v = ev ? ev.title + " (" + ev.dateLabel + ")" : v; }
+      if (f.type === "qty" && !v) { return; }
+      out[f.key] = v;
+    });
+    if (formType === "av") {
+      var mics = (parseInt(vals.micWireless, 10) || 0) + (parseInt(vals.micHeadset, 10) || 0);
+      if (mics) { out.micTotal_computed = mics; }
+    }
+    return out;
+  }
+
+  function showResult(kind) {
+    var formType = currentForm;
+    var form = VL_DATA.forms[formType];
+    var values = cleanValues(formType);
+    var missing = collectMissing(formType);
+    var card = $("resultCard");
+    var payload;
+
+    if (kind === "email") {
+      var d = draftEmailViaPM(formType, values);
+      payload = d.request;
+      payload.local_draft_preview = d.draft;
+      $("resultTitle").textContent = "Email draft (preview)";
+      card.innerHTML = '<p class="spoken">Here is the email the Librarian would draft for you to review.</p>' +
+        '<p><strong>To:</strong> ' + esc(d.draft.to) + '<br><strong>Subject:</strong> ' + esc(d.draft.subject) + '</p>' +
+        '<pre class="structured" style="color:#fff;">' + esc(d.draft.body) + '</pre>' +
+        '<div class="stub-note">Stub: later the Project Manager bot saves this as a Gmail draft for you to check and send yourself. Nothing is sent.</div>';
+    } else {
+      payload = buildPMRequest("submit_for_review", formType, { form_id: form.id, fields: values, missing_required: missing });
+      $("resultTitle").textContent = "Review your " + form.title;
+      var rows = "";
+      each(form.fields, function (f) {
+        if (!(f.key in values)) { return; }
+        var v = values[f.key];
+        if (v instanceof Array) { v = v.join(", "); }
+        if (v === "" || v === 0) { return; }
+        rows += '<p><strong>' + esc(f.label) + ':</strong> ' + esc(v) + '</p>';
+      });
+      card.innerHTML = (missing.length
+          ? '<p class="spoken">Almost done. Please fill in: ' + esc(missing.join(", ")) + '.</p>'
+          : '<p class="spoken">Your ' + esc(form.title) + ' is ready for review.</p>') +
+        rows +
+        '<div class="stub-note">Stub: later this goes to the Project Manager bot for final checking and routing to the HOA. Nothing is submitted from this prototype.</div>';
+    }
+    $("resultJson").textContent = JSON.stringify(payload, null, 2);
+    showScreen("result");
+  }
+
+  $("reviewBtn").addEventListener("click", function () { showResult("review"); });
+  $("draftEmailBtn").addEventListener("click", function () { showResult("email"); });
+  $("resultBackBtn").addEventListener("click", function () { goBack(); });
+
+  /* =====================================================================
+     DIRECTORY (private, placeholder gate)
+     ===================================================================== */
+  var directorySignedIn = false;
+
+  function openDirectory() {
+    showScreen(directorySignedIn ? "directory" : "gate");
+    if (directorySignedIn) { renderDirectory($("dirInput").value); }
+  }
+  $("gateForm").addEventListener("submit", function (e) {
+    e.preventDefault();
+    var pin = $("pinInput").value;
+    /* PLACEHOLDER: accept any 4 digits. Real per-resident sign-in to be designed. */
+    if (/^\d{4}$/.test(pin)) {
+      directorySignedIn = true;
+      $("pinInput").value = "";
+      $("pinMsg").textContent = "";
+      showScreen("directory");
+      renderDirectory("");
+    } else {
+      $("pinMsg").textContent = "Please enter a 4-digit PIN.";
+    }
+  });
+  $("dirSignOut").addEventListener("click", function () {
+    directorySignedIn = false;
+    $("dirInput").value = "";
+    $("dirResults").innerHTML = "";
+    goHome();
+  });
+
+  function renderDirectory(q) {
+    q = (q || "").toLowerCase().replace(/^\s+|\s+$/g, "");
+    var html = "", count = 0;
+    each(VL_DATA.directory, function (r) {
+      if (q && (r.name + " " + r.address).toLowerCase().indexOf(q) < 0) { return; }
+      count++;
+      html += '<li><div class="item" style="cursor:default;">' +
+        '<span class="what">' + esc(r.name) + ' ' + badge("example") + '</span>' +
+        '<span class="where">&#127968; ' + esc(r.address) + '</span></div></li>';
+    });
+    $("dirResults").innerHTML = html || '<li><div class="item">No matching residents found.</div></li>';
+    $("dirCount").textContent = count + " resident listing" + (count === 1 ? "" : "s") +
+      " \u00b7 Example data: fictional households on Example Lane \u00b7 no phone numbers shown";
+  }
+  $("dirForm").addEventListener("submit", function (e) { e.preventDefault(); renderDirectory($("dirInput").value); });
+  $("dirInput").addEventListener("input", function () { renderDirectory(this.value); });
+
+  /* =====================================================================
+     QUERY ROUTING (typed or spoken)
+     ===================================================================== */
+  function handleQuery(text) {
+    var q = (text || "").toLowerCase().replace(/^\s+|\s+$/g, "");
+    if (!q) { $("askInput").focus(); return; }
+
+    if (/\b(director(y|ies)?|neighbou?rs?|who lives)\b/.test(q)) { openDirectory(); return; }
+    if (/\b(a\.?\s?v\.?|audio|visual|microphone|mics?|sound|projector|screens?)\b/.test(q)) { openForm("av", { query: text }); return; }
+    if (/\b(landscape|landscaping|irrigation|sprinklers?|sod|lawn|work order)\b/.test(q)) { openForm("landscape", { query: text }); return; }
+    if (/\b(notices?|announcements?|news|rules|roof|courts?|hotwire)\b/.test(q)) {
+      var nh = matchNotice(q);
+      if (nh) { openNotice(nh.id); } else { showScreen("notices"); }
+      return;
+    }
+    if (/\b(events?|calendar|happening|today|tonight|week(end)?|movies?|meetings?|shows?)\b/.test(q)) {
+      var hit = matchEvent(q);
+      if (hit) { openEvent(hit.id); } else { showScreen("events"); }
+      return;
+    }
+    if (/^(home|start|main menu)\b/.test(q)) { goHome(); return; }
+
+    /* Fallback: "I'll ask the Librarian" stub */
+    var req = buildPMRequest("answer_question", null, { question: text });
+    $("answerCard").innerHTML =
+      '<p class="spoken">I\u2019ll ask the Librarian about \u201c' + esc(text) + '\u201d.</p>' +
+      '<p>This question would be sent to the Virtual Librarian answer service, which answers only from the approved community library.</p>' +
+      '<div class="stub-note">Stub: answer service not connected yet.</div>' +
+      '<pre class="structured">' + esc(JSON.stringify(req, null, 2)) + '</pre>';
+    $("answerActions").innerHTML =
+      '<button type="button" class="btn nav" data-go="events">Upcoming events</button>' +
+      '<button type="button" class="btn nav" data-go="notices">Latest notices</button>' +
+      '<button type="button" class="btn btn-home nav" data-action="home">&#8962; Home</button>';
+    showScreen("answer");
+  }
+
+  function words(q) {
+    var stop = { event: 1, events: 1, calendar: 1, what: 1, when: 1, "is": 1, the: 1, are: 1, coming: 1, up: 1, next: 1, notice: 1, notices: 1, about: 1, show: 1, me: 1, "for": 1, on: 1, "this": 1, week: 1, happening: 1, today: 1, club: 1 };
+    var out = [];
+    each(q.replace(/[^a-z0-9\s]/g, " ").split(/\s+/), function (w) { if (w.length > 2 && !stop[w]) { out.push(w); } });
+    return out;
+  }
+  function matchEvent(q) {
+    var ws = words(q), best = null, bestN = 0;
+    each(VL_DATA.events, function (ev) {
+      var hay = (ev.title + " " + ev.club + " " + ev.location).toLowerCase(), n = 0;
+      each(ws, function (w) { if (hay.indexOf(w) >= 0) { n++; } });
+      if (n > bestN) { bestN = n; best = ev; }
+    });
+    return best;
+  }
+  function matchNotice(q) {
+    var ws = words(q), best = null, bestN = 0;
+    each(VL_DATA.notices, function (nt) {
+      var hay = (nt.title + " " + nt.body).toLowerCase(), c = 0;
+      each(ws, function (w) { if (hay.indexOf(w) >= 0) { c++; } });
+      if (c > bestN) { bestN = c; best = nt; }
+    });
+    return best;
+  }
+
+  $("askForm").addEventListener("submit", function (e) { e.preventDefault(); handleQuery($("askInput").value); });
+
+  /* =====================================================================
+     GLOBAL CLICK ROUTING (cards, quick actions, Home)
+     ===================================================================== */
+  function closestAttr(el, names) {
+    while (el && el !== document.body) {
+      if (el.getAttribute) {
+        for (var i = 0; i < names.length; i++) { if (el.getAttribute(names[i]) !== null) { return el; } }
+      }
+      el = el.parentNode;
+    }
+    return null;
+  }
+  document.addEventListener("click", function (e) {
+    var b = closestAttr(e.target, ["data-go", "data-form", "data-event", "data-notice", "data-action", "data-av-event"]);
+    if (!b) { return; }
+    if (b.getAttribute("data-action") === "home") { goHome(); return; }
+    if (b.getAttribute("data-av-event") !== null) { openForm("av", { event: findEvent(b.getAttribute("data-av-event")) }); return; }
+    if (b.getAttribute("data-form")) { openForm(b.getAttribute("data-form"), {}); return; }
+    if (b.getAttribute("data-event")) { openEvent(b.getAttribute("data-event")); return; }
+    if (b.getAttribute("data-notice")) { openNotice(b.getAttribute("data-notice")); return; }
+    var go = b.getAttribute("data-go");
+    if (go === "directory") { openDirectory(); return; }
+    if (go) { showScreen(go); }
+  });
+
+  $("homeBtn").addEventListener("click", goHome);
+
+  /* =====================================================================
+     INIT
+     ===================================================================== */
+  renderLists();
+  showScreen("home", false);
+  /* Initial focus on the first home card so a TV remote has a starting point */
+  setTimeout(function () {
+    var f = firstFocusable($("screen-home"));
+    if (f) { try { f.focus({ preventScroll: true }); } catch (e) { try { f.focus(); } catch (e2) {} } }
+    window.scrollTo(0, 0);
+  }, 60);
+})();
+</script>
+</body>
+</html>
