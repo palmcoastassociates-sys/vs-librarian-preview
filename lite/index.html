@@ -153,7 +153,7 @@
     <input id="q" name="q" type="search" enterkeyhint="search" placeholder="For example: What time does the bistro open?">
     <button type="submit" id="bAsk">&#128269; Ask</button>
     <button type="button" id="bMic" hidden>&#127908; Speak</button>
-    <button type="button" id="bHome">&#8962; Start</button>
+    <button type="button" id="bHome" aria-label="Start over and clear">&#8962; Start / Clear</button>
   </form>
 
   <div class="topics-h" id="topicsH">Or choose a topic</div>
@@ -282,7 +282,7 @@ window.onerror = function(m, src, ln, col){ dbg('JS ERROR: ' + m + ' (line ' + l
 
   // ================= Search =================
   var STOP = ('a an the is are was were be do does did can could i me my we our you your what whats when where who which how why of to in on at for from with about ' +
-    'and or please tell show give find get there any some it its this that today s').split(' ');
+    'and or please tell give find get there any some it its this that today s next').split(' ');
   var SYN = { number: 'phone', numbers: 'phone', telephone: 'phone', call: 'phone', phones: 'phone',
     cafe: 'bistro', restaurant: 'bistro', lunch: 'bistro', breakfast: 'bistro', food: 'bistro', deli: 'bistro',
     pickleball: 'court', tennis: 'court', bocce: 'court', courts: 'court',
@@ -290,9 +290,12 @@ window.onerror = function(m, src, ln, col){ dbg('JS ERROR: ' + m + ' (line ' + l
     emergencies: 'emergency', '911': 'emergency',
     club: 'clubs', gym: 'fitness', exercise: 'fitness', classes: 'fitness', class: 'fitness',
     hours: 'hours', open: 'open', closed: 'closed', guardhouse: 'guard', gate: 'guard', guard: 'guard', office: 'office', management: 'management' };
-  function norm(s){ return String(s || '').toLowerCase().replace(/[\u2019']/g, '').replace(/[^a-z0-9]+/g, ' ').trim(); }
+  function norm(s){ return String(s || '').replace(/\bline[ -]?danc/gi, 'danc').toLowerCase().replace(/[\u2019']/g, '').replace(/[^a-z0-9]+/g, ' ').trim(); }
   function stem(w){ if (w.length > 4 && /s$/.test(w) && !/ss$/.test(w)) w = w.slice(0, -1); return SYN[w] || w; }
-  function tokens(s){ return norm(s).split(' ').filter(Boolean).map(stem).filter(function(w){ return STOP.indexOf(w) < 0 || w === 'today'; }); }
+  // "show me" / "show us" is a request word, not the noun "show"
+  function tokens(s){ return norm(s).replace(/\bshow (me|us)\b/g, ' ').split(' ').filter(Boolean).map(stem).filter(function(w){ return STOP.indexOf(w) < 0 || w === 'today'; }); }
+  // Words that carry the subject of a question. If one of them appears nowhere in the snapshot, nothing really matches.
+  var GENERIC = ('hours hour time open closed events phone office management guard clubs fitness court emergency bistro shores valencia information info number list all').split(' ');
 
   var TOPIC_HINTS = { today: ['today', 'events'], phones: ['phone'], bistro: ['bistro', 'hour'], courts: ['court', 'condition'],
     emergency: ['emergency'], clubs: ['clubs'], shows: ['show', 'social'], fitness: ['fitness'], sports: ['sport'], office: ['office', 'notice'], about: ['about'] };
@@ -300,6 +303,11 @@ window.onerror = function(m, src, ln, col){ dbg('JS ERROR: ' + m + ' (line ' + l
   function search(query){
     var qt = tokens(query), raw = norm(query), out = [], i, j;
     if (!qt.length) return [];
+    var vocab = {}, vi;
+    for (vi = 0; vi < DATA.entries.length; vi++) { var ve = DATA.entries[vi];
+      tokens(ve.title).concat(tokens((ve.keywords || []).join(' ')), tokens(ve.text)).forEach(function(w){ vocab[w] = 1; }); }
+    for (vi = 0; vi < qt.length; vi++) if (GENERIC.indexOf(qt[vi]) < 0 && !vocab[qt[vi]]) return [];
+    var subj = qt.filter(function(w){ return GENERIC.indexOf(w) < 0 && w !== 'today'; });
     var wantsToday = /\btoday|tonight|this morning|this afternoon\b/.test(raw);
     for (i = 0; i < DATA.entries.length; i++) {
       var e = DATA.entries[i], score = 0, matched = 0;
@@ -310,6 +318,7 @@ window.onerror = function(m, src, ln, col){ dbg('JS ERROR: ' + m + ' (line ' + l
         if (hit) { matched++; score += hit; }
       }
       if (!matched) continue;
+      if (subj.length && !subj.some(function(w){ return T.indexOf(w) >= 0 || K.indexOf(w) >= 0 || X.indexOf(w) >= 0; })) continue;
       score += matched * 3;
       if (matched === qt.length) score += 4;
       var hints = TOPIC_HINTS[e.topic] || [];
