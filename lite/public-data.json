@@ -1,0 +1,1179 @@
+{
+  "schema": "vs-lite-public-snapshot/1",
+  "title": "Valencia Shores Virtual Librarian Lite - public information snapshot",
+  "generated_at": "2026-12-24T11:48:17-05:00",
+  "generated_at_label": "Thursday, December 24, 2026, 11:48 AM ET",
+  "snapshot_date": "2026-12-24",
+  "timezone": "America/New_York",
+  "source_site": "https://www.vshores.org/",
+  "note": "Unofficial snapshot of PUBLIC pages on vshores.org. Not the HOA's official site.",
+  "calendar_note": "Today's events are read from the public home page Upcoming Events list. /calendar/ is disallowed by robots.txt and is not fetched.",
+  "stale": false,
+  "topics": [
+    {
+      "id": "today",
+      "label": "Today's Events",
+      "query": "today events"
+    },
+    {
+      "id": "phones",
+      "label": "Phone Numbers",
+      "query": "phone numbers"
+    },
+    {
+      "id": "bistro",
+      "label": "Bistro Hours",
+      "query": "bistro hours"
+    },
+    {
+      "id": "courts",
+      "label": "Court Conditions",
+      "query": "court conditions"
+    },
+    {
+      "id": "emergency",
+      "label": "Emergency",
+      "query": "emergency"
+    },
+    {
+      "id": "clubs",
+      "label": "Clubs",
+      "query": "clubs"
+    },
+    {
+      "id": "shows",
+      "label": "Shows & Social Events",
+      "query": "shows social events"
+    },
+    {
+      "id": "fitness",
+      "label": "Fitness Classes",
+      "query": "fitness classes"
+    },
+    {
+      "id": "sports",
+      "label": "Sports",
+      "query": "sports"
+    },
+    {
+      "id": "office",
+      "label": "Office Hours & Notices",
+      "query": "office hours notices"
+    },
+    {
+      "id": "about",
+      "label": "About Valencia Shores",
+      "query": "about community"
+    }
+  ],
+  "sources": [
+    {
+      "page": "home",
+      "url": "https://www.vshores.org/home/",
+      "status": 200
+    },
+    {
+      "page": "important-numbers",
+      "url": "https://www.vshores.org/important-numbers/",
+      "status": 200
+    },
+    {
+      "page": "emergency",
+      "url": "https://www.vshores.org/emergency/",
+      "status": 200
+    },
+    {
+      "page": "shores-bistro",
+      "url": "https://www.vshores.org/shores-bistro/",
+      "status": 200
+    },
+    {
+      "page": "tennis-court-conditions",
+      "url": "https://www.vshores.org/tennis-court-conditions/",
+      "status": 200
+    },
+    {
+      "page": "clubs",
+      "url": "https://www.vshores.org/clubs/",
+      "status": 200
+    },
+    {
+      "page": "clubs-d",
+      "url": "https://www.vshores.org/clubs-d/",
+      "status": 200
+    },
+    {
+      "page": "clubs-r-z",
+      "url": "https://www.vshores.org/clubs-r-z/",
+      "status": 200
+    },
+    {
+      "page": "social-events",
+      "url": "https://www.vshores.org/social-events/",
+      "status": 200
+    },
+    {
+      "page": "hoa-shows",
+      "url": "https://www.vshores.org/hoa-shows/",
+      "status": 200
+    },
+    {
+      "page": "hoa-activities-and-announcements",
+      "url": "https://www.vshores.org/hoa-activities-and-announcements/",
+      "status": 200
+    },
+    {
+      "page": "sports",
+      "url": "https://www.vshores.org/sports/",
+      "status": 200
+    },
+    {
+      "page": "fitness-classes",
+      "url": "https://www.vshores.org/fitness-classes/",
+      "status": 200
+    },
+    {
+      "page": "about-valencia-shores-1",
+      "url": "https://www.vshores.org/about-valencia-shores-1/",
+      "status": 200
+    }
+  ],
+  "warnings": [],
+  "entries": [
+    {
+      "id": "today-events",
+      "topic": "today",
+      "title": "Today's Events - Thursday, December 24, 2026",
+      "text": "Events listed for Thursday, December 24, 2026:\n10 AM to 11:30 AM  Mind, Body, Yoga Club  (Aerobics Room)\n10:30 AM to 11:30 AM  Wet and Wild  (location code ATCPL)\n12 PM to 1 PM  Office Closed - FirstService Residential Team Meeting  (location code SCCRM)  - Office Closed\n12:30 PM to 3 PM  Art Studio  (Multi-Purpose Room (MPR))\n\nComing up next (Friday, December 25, 2026): Body Sculpt Intervals 8 AM to 9 AM; Cardio Strength Lite 9 AM to 10 AM; Let's Dance Club 10 AM to 11 AM; Water Works 10:30 AM to 11:30 AM; Stretch & Balance 1 PM to 1:50 PM; Ping Pong 3 PM to 5 PM\n\nEvents earlier today that are no longer in the home page list are kept from an earlier snapshot taken today.\n\nThis list comes from the home page's Upcoming Events box, which shows the next several events. For the full calendar, open the vshores.org Calendar.",
+      "keywords": [
+        "activities",
+        "body",
+        "calendar",
+        "classes",
+        "closed",
+        "club",
+        "event",
+        "events",
+        "firstservice",
+        "happening",
+        "meeting",
+        "mind",
+        "office",
+        "residential",
+        "schedule",
+        "studio",
+        "team",
+        "today",
+        "wild",
+        "yoga"
+      ],
+      "source_url": "https://www.vshores.org/home/",
+      "source_name": "vshores.org - Home",
+      "captured_at": "2026-12-24T11:48:17-05:00",
+      "items": [
+        {
+          "time": "10 AM to 11:30 AM",
+          "name": "Mind, Body, Yoga Club",
+          "room": "Aerobics Room",
+          "note": ""
+        },
+        {
+          "time": "10:30 AM to 11:30 AM",
+          "name": "Wet and Wild",
+          "room": "location code ATCPL",
+          "note": ""
+        },
+        {
+          "time": "12 PM to 1 PM",
+          "name": "Office Closed - FirstService Residential Team Meeting",
+          "room": "location code SCCRM",
+          "note": "Office Closed"
+        },
+        {
+          "time": "12:30 PM to 3 PM",
+          "name": "Art Studio",
+          "room": "Multi-Purpose Room (MPR)",
+          "note": ""
+        }
+      ],
+      "for_date": "2026-12-24"
+    },
+    {
+      "id": "phones-valencia-shores",
+      "topic": "phones",
+      "title": "Phone Numbers - Valencia Shores",
+      "text": "FirstService Residential - After Hours: (866) 378-1099\nSocial Hall:\n  7751 Valencia Shores Drive, Lake Worth, FL 33467\n  Management Office: (561) 434-9669\n  Shoreline Bistro: (561) 434-0192\nFitness Center:\n  9500 Casa Mar Drive, Lake Worth, FL 33467\n  Front Desk: (561) 641-6341\n  Tennis Office: (561) 969-1501\n  Hair Salon: (561) 969-1570",
+      "keywords": [
+        "after",
+        "bistro",
+        "call",
+        "casa",
+        "center",
+        "contact",
+        "desk",
+        "drive",
+        "firstservice",
+        "fitness",
+        "front",
+        "hair",
+        "hall",
+        "hours",
+        "lake",
+        "management",
+        "mar",
+        "number",
+        "numbers",
+        "office",
+        "phone",
+        "phones",
+        "residential",
+        "salon",
+        "shoreline",
+        "shores",
+        "social",
+        "telephone",
+        "tennis",
+        "valencia",
+        "worth"
+      ],
+      "source_url": "https://www.vshores.org/important-numbers/",
+      "source_name": "vshores.org - Important Numbers",
+      "captured_at": "2026-12-24T11:48:17-05:00",
+      "items": [
+        {
+          "label": "FirstService Residential - After Hours",
+          "phones": [
+            "(866) 378-1099"
+          ]
+        },
+        {
+          "label": "Social Hall",
+          "phones": [],
+          "heading": true
+        },
+        {
+          "label": "7751 Valencia Shores Drive, Lake Worth, FL 33467",
+          "phones": [],
+          "address": true
+        },
+        {
+          "label": "Management Office",
+          "phones": [
+            "(561) 434-9669"
+          ],
+          "under": "Social Hall"
+        },
+        {
+          "label": "Shoreline Bistro",
+          "phones": [
+            "(561) 434-0192"
+          ],
+          "under": "Social Hall"
+        },
+        {
+          "label": "Fitness Center",
+          "phones": [],
+          "heading": true
+        },
+        {
+          "label": "9500 Casa Mar Drive, Lake Worth, FL 33467",
+          "phones": [],
+          "address": true
+        },
+        {
+          "label": "Front Desk",
+          "phones": [
+            "(561) 641-6341"
+          ],
+          "under": "Fitness Center"
+        },
+        {
+          "label": "Tennis Office",
+          "phones": [
+            "(561) 969-1501"
+          ],
+          "under": "Fitness Center"
+        },
+        {
+          "label": "Hair Salon",
+          "phones": [
+            "(561) 969-1570"
+          ],
+          "under": "Fitness Center"
+        }
+      ]
+    },
+    {
+      "id": "phones-security",
+      "topic": "phones",
+      "title": "Phone Numbers - Security",
+      "text": "Guard House 441: (561) 649-9941\nGuard House Lyons Rd: (561) 434-6531\nAlarm Monitoring Company - Insura Alarms (Hotwire): (855) 637-1544",
+      "keywords": [
+        "alarm",
+        "alarms",
+        "call",
+        "company",
+        "contact",
+        "guard",
+        "hotwire",
+        "house",
+        "insura",
+        "lyons",
+        "monitoring",
+        "number",
+        "numbers",
+        "phone",
+        "phones",
+        "security",
+        "telephone"
+      ],
+      "source_url": "https://www.vshores.org/important-numbers/",
+      "source_name": "vshores.org - Important Numbers",
+      "captured_at": "2026-12-24T11:48:17-05:00",
+      "items": [
+        {
+          "label": "Guard House 441",
+          "phones": [
+            "(561) 649-9941"
+          ]
+        },
+        {
+          "label": "Guard House Lyons Rd",
+          "phones": [
+            "(561) 434-6531"
+          ]
+        },
+        {
+          "label": "Alarm Monitoring Company - Insura Alarms (Hotwire)",
+          "phones": [
+            "(855) 637-1544"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "phones-landscapers",
+      "topic": "phones",
+      "title": "Phone Numbers - Landscapers",
+      "text": "Down to Earth Landscaping Office: (954) 825-5749",
+      "keywords": [
+        "call",
+        "contact",
+        "down",
+        "earth",
+        "landscapers",
+        "landscaping",
+        "number",
+        "numbers",
+        "office",
+        "phone",
+        "phones",
+        "telephone"
+      ],
+      "source_url": "https://www.vshores.org/important-numbers/",
+      "source_name": "vshores.org - Important Numbers",
+      "captured_at": "2026-12-24T11:48:17-05:00",
+      "items": [
+        {
+          "label": "Down to Earth Landscaping Office",
+          "phones": [
+            "(954) 825-5749"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "phones-cable",
+      "topic": "phones",
+      "title": "Phone Numbers - Cable",
+      "text": "Hotwire: (800) 355-5668",
+      "keywords": [
+        "cable",
+        "call",
+        "contact",
+        "hotwire",
+        "number",
+        "numbers",
+        "phone",
+        "phones",
+        "telephone"
+      ],
+      "source_url": "https://www.vshores.org/important-numbers/",
+      "source_name": "vshores.org - Important Numbers",
+      "captured_at": "2026-12-24T11:48:17-05:00",
+      "items": [
+        {
+          "label": "Hotwire",
+          "phones": [
+            "(800) 355-5668"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "phones-florida-power-electric",
+      "topic": "phones",
+      "title": "Phone Numbers - Florida Power & Electric",
+      "text": "FPL: (800) 468-8243\nFPL Repair: (561) 742-2048",
+      "keywords": [
+        "call",
+        "contact",
+        "electric",
+        "florida",
+        "fpl",
+        "number",
+        "numbers",
+        "phone",
+        "phones",
+        "power",
+        "repair",
+        "telephone"
+      ],
+      "source_url": "https://www.vshores.org/important-numbers/",
+      "source_name": "vshores.org - Important Numbers",
+      "captured_at": "2026-12-24T11:48:17-05:00",
+      "items": [
+        {
+          "label": "FPL",
+          "phones": [
+            "(800) 468-8243"
+          ]
+        },
+        {
+          "label": "FPL Repair",
+          "phones": [
+            "(561) 742-2048"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "phones-palm-beach-county",
+      "topic": "phones",
+      "title": "Phone Numbers - Palm Beach County",
+      "text": "Palm Beach County Animal Control: (561) 233-1200\nPalm Beach Sheriff Office (non-emergency): (561) 688-3000\nPalm Beach Fire (non-emergency): (561) 616-7000\nPalm Beach Utilities (water): (561) 740-4600\nPBC Emergency Operations: (561) 712-6400\nPBC Elder Affairs: (800) 963-5337\nSolid Waste Authority: (561) 533-6021\nTo Order New Bins: (866) 639-2467",
+      "keywords": [
+        "affairs",
+        "animal",
+        "authority",
+        "beach",
+        "bins",
+        "call",
+        "contact",
+        "control",
+        "county",
+        "elder",
+        "emergency",
+        "fire",
+        "new",
+        "non",
+        "number",
+        "numbers",
+        "office",
+        "operations",
+        "order",
+        "palm",
+        "pbc",
+        "phone",
+        "phones",
+        "sheriff",
+        "solid",
+        "telephone",
+        "utilities",
+        "waste",
+        "water"
+      ],
+      "source_url": "https://www.vshores.org/important-numbers/",
+      "source_name": "vshores.org - Important Numbers",
+      "captured_at": "2026-12-24T11:48:17-05:00",
+      "items": [
+        {
+          "label": "Palm Beach County Animal Control",
+          "phones": [
+            "(561) 233-1200"
+          ]
+        },
+        {
+          "label": "Palm Beach Sheriff Office (non-emergency)",
+          "phones": [
+            "(561) 688-3000"
+          ]
+        },
+        {
+          "label": "Palm Beach Fire (non-emergency)",
+          "phones": [
+            "(561) 616-7000"
+          ]
+        },
+        {
+          "label": "Palm Beach Utilities (water)",
+          "phones": [
+            "(561) 740-4600"
+          ]
+        },
+        {
+          "label": "PBC Emergency Operations",
+          "phones": [
+            "(561) 712-6400"
+          ]
+        },
+        {
+          "label": "PBC Elder Affairs",
+          "phones": [
+            "(800) 963-5337"
+          ]
+        },
+        {
+          "label": "Solid Waste Authority",
+          "phones": [
+            "(561) 533-6021"
+          ]
+        },
+        {
+          "label": "To Order New Bins",
+          "phones": [
+            "(866) 639-2467"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "phones-miscellaneous",
+      "topic": "phones",
+      "title": "Phone Numbers - Miscellaneous",
+      "text": "American Red Cross: (561) 833-7711\nCenter for Information & Crisis Services: (561) 383-1111",
+      "keywords": [
+        "american",
+        "call",
+        "center",
+        "contact",
+        "crisis",
+        "cross",
+        "for",
+        "information",
+        "miscellaneous",
+        "number",
+        "numbers",
+        "phone",
+        "phones",
+        "red",
+        "services",
+        "telephone"
+      ],
+      "source_url": "https://www.vshores.org/important-numbers/",
+      "source_name": "vshores.org - Important Numbers",
+      "captured_at": "2026-12-24T11:48:17-05:00",
+      "items": [
+        {
+          "label": "American Red Cross",
+          "phones": [
+            "(561) 833-7711"
+          ]
+        },
+        {
+          "label": "Center for Information & Crisis Services",
+          "phones": [
+            "(561) 383-1111"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "phones-all",
+      "topic": "phones",
+      "title": "Important Phone Numbers",
+      "text": "In the event of an emergency dial 911 first.\nFirstService Residential - After Hours: (866) 378-1099\nManagement Office: (561) 434-9669\nShoreline Bistro: (561) 434-0192\nFront Desk: (561) 641-6341\nTennis Office: (561) 969-1501\nHair Salon: (561) 969-1570\nGuard House 441: (561) 649-9941\nGuard House Lyons Rd: (561) 434-6531\nAlarm Monitoring Company - Insura Alarms (Hotwire): (855) 637-1544\nDown to Earth Landscaping Office: (954) 825-5749\nHotwire: (800) 355-5668\nFPL: (800) 468-8243\nFPL Repair: (561) 742-2048\nPalm Beach County Animal Control: (561) 233-1200\nPalm Beach Sheriff Office (non-emergency): (561) 688-3000\nPalm Beach Fire (non-emergency): (561) 616-7000\nPalm Beach Utilities (water): (561) 740-4600\nPBC Emergency Operations: (561) 712-6400\nPBC Elder Affairs: (800) 963-5337\nSolid Waste Authority: (561) 533-6021\nTo Order New Bins: (866) 639-2467\nAmerican Red Cross: (561) 833-7711\nCenter for Information & Crisis Services: (561) 383-1111",
+      "keywords": [
+        "all",
+        "important",
+        "list",
+        "number",
+        "numbers",
+        "phone",
+        "phones"
+      ],
+      "source_url": "https://www.vshores.org/important-numbers/",
+      "source_name": "vshores.org - Important Numbers",
+      "captured_at": "2026-12-24T11:48:17-05:00",
+      "items": [
+        {
+          "label": "FirstService Residential - After Hours",
+          "phones": [
+            "(866) 378-1099"
+          ]
+        },
+        {
+          "label": "Management Office",
+          "phones": [
+            "(561) 434-9669"
+          ]
+        },
+        {
+          "label": "Shoreline Bistro",
+          "phones": [
+            "(561) 434-0192"
+          ]
+        },
+        {
+          "label": "Front Desk",
+          "phones": [
+            "(561) 641-6341"
+          ]
+        },
+        {
+          "label": "Tennis Office",
+          "phones": [
+            "(561) 969-1501"
+          ]
+        },
+        {
+          "label": "Hair Salon",
+          "phones": [
+            "(561) 969-1570"
+          ]
+        },
+        {
+          "label": "Guard House 441",
+          "phones": [
+            "(561) 649-9941"
+          ]
+        },
+        {
+          "label": "Guard House Lyons Rd",
+          "phones": [
+            "(561) 434-6531"
+          ]
+        },
+        {
+          "label": "Alarm Monitoring Company - Insura Alarms (Hotwire)",
+          "phones": [
+            "(855) 637-1544"
+          ]
+        },
+        {
+          "label": "Down to Earth Landscaping Office",
+          "phones": [
+            "(954) 825-5749"
+          ]
+        },
+        {
+          "label": "Hotwire",
+          "phones": [
+            "(800) 355-5668"
+          ]
+        },
+        {
+          "label": "FPL",
+          "phones": [
+            "(800) 468-8243"
+          ]
+        },
+        {
+          "label": "FPL Repair",
+          "phones": [
+            "(561) 742-2048"
+          ]
+        },
+        {
+          "label": "Palm Beach County Animal Control",
+          "phones": [
+            "(561) 233-1200"
+          ]
+        },
+        {
+          "label": "Palm Beach Sheriff Office (non-emergency)",
+          "phones": [
+            "(561) 688-3000"
+          ]
+        },
+        {
+          "label": "Palm Beach Fire (non-emergency)",
+          "phones": [
+            "(561) 616-7000"
+          ]
+        },
+        {
+          "label": "Palm Beach Utilities (water)",
+          "phones": [
+            "(561) 740-4600"
+          ]
+        },
+        {
+          "label": "PBC Emergency Operations",
+          "phones": [
+            "(561) 712-6400"
+          ]
+        },
+        {
+          "label": "PBC Elder Affairs",
+          "phones": [
+            "(800) 963-5337"
+          ]
+        },
+        {
+          "label": "Solid Waste Authority",
+          "phones": [
+            "(561) 533-6021"
+          ]
+        },
+        {
+          "label": "To Order New Bins",
+          "phones": [
+            "(866) 639-2467"
+          ]
+        },
+        {
+          "label": "American Red Cross",
+          "phones": [
+            "(561) 833-7711"
+          ]
+        },
+        {
+          "label": "Center for Information & Crisis Services",
+          "phones": [
+            "(561) 383-1111"
+          ]
+        }
+      ],
+      "overview": true
+    },
+    {
+      "id": "emergency-main",
+      "topic": "emergency",
+      "title": "Emergency",
+      "text": "In an emergency, dial 911 first.\nThe Emergency page on vshores.org links to: Important Phone Numbers, Hurricane Info, CERT, After the Storm.",
+      "keywords": [
+        "911",
+        "ambulance",
+        "cert",
+        "emergency",
+        "fire",
+        "help",
+        "hurricane",
+        "police",
+        "storm",
+        "urgent"
+      ],
+      "source_url": "https://www.vshores.org/emergency/",
+      "source_name": "vshores.org - Emergency",
+      "captured_at": "2026-12-24T11:48:17-05:00"
+    },
+    {
+      "id": "bistro-hours",
+      "topic": "bistro",
+      "title": "Shores Bistro Hours",
+      "text": "Valencia Shores Bistro\nHours of Operation: Daily from 9:00 AM to 3:00 PM\nPhone: 561-434-0192\nOperated by D.R. Deli (Owners of Bagel Tree and Bagel Twin)\nThe menu is posted on the Shores Bistro page.",
+      "keywords": [
+        "bistro",
+        "breakfast",
+        "cafe",
+        "café",
+        "coffee",
+        "deli",
+        "eat",
+        "food",
+        "hours",
+        "lunch",
+        "menu",
+        "open",
+        "restaurant"
+      ],
+      "source_url": "https://www.vshores.org/shores-bistro/",
+      "source_name": "vshores.org - Shores Bistro",
+      "captured_at": "2026-12-24T11:48:17-05:00"
+    },
+    {
+      "id": "courts-today",
+      "topic": "courts",
+      "title": "Court Conditions - Thursday, December 24th",
+      "text": "Court conditions posted for Thursday, December 24th:\nPickleball Courts: Open (Note: All games are to be played to 9 points regardless if someone is waiting or not. You must exit the court after each game is played. Thank you for your patience and understanding.)\nAthletic Club Tennis Courts: Open (Note: Courts 4,5,7 & 8 are available daily for evening play under lights. Please turn off all lights after play, thank you.)\nSocial Tennis Courts: Closed Until Further Notice\nBocce Lanes: Closed Until Further Notice\n\nCourt availability is updated on vshores.org when weather changes conditions.",
+      "keywords": [
+        "bocce",
+        "closed",
+        "conditions",
+        "court",
+        "courts",
+        "open",
+        "pickleball",
+        "play",
+        "rain",
+        "tennis"
+      ],
+      "source_url": "https://www.vshores.org/tennis-court-conditions/",
+      "source_name": "vshores.org - Tennis/Pickleball/Bocce Court Conditions",
+      "captured_at": "2026-12-24T11:48:17-05:00",
+      "items": [
+        {
+          "label": "Pickleball Courts",
+          "value": "Open",
+          "note": "Note: All games are to be played to 9 points regardless if someone is waiting or not. You must exit the court after each game is played. Thank you for your patience and understanding."
+        },
+        {
+          "label": "Athletic Club Tennis Courts",
+          "value": "Open",
+          "note": "Note: Courts 4,5,7 & 8 are available daily for evening play under lights. Please turn off all lights after play, thank you."
+        },
+        {
+          "label": "Social Tennis Courts",
+          "value": "Closed Until Further Notice",
+          "note": ""
+        },
+        {
+          "label": "Bocce Lanes",
+          "value": "Closed Until Further Notice",
+          "note": ""
+        }
+      ]
+    },
+    {
+      "id": "courts-pros",
+      "topic": "courts",
+      "title": "Pickleball and Tennis Pros",
+      "text": "Pickleball Pro\nTennis Pro: Office # (561) 969-1501\n(Only office numbers are shown here. See the source page for other contact details.)",
+      "keywords": [
+        "coach",
+        "instructor",
+        "lesson",
+        "lessons",
+        "pickleball",
+        "pro",
+        "pros",
+        "tennis"
+      ],
+      "source_url": "https://www.vshores.org/tennis-court-conditions/",
+      "source_name": "vshores.org - Tennis/Pickleball/Bocce Court Conditions",
+      "captured_at": "2026-12-24T11:48:17-05:00"
+    },
+    {
+      "id": "clubs-all",
+      "topic": "clubs",
+      "title": "Clubs at Valencia Shores (34 listed)",
+      "text": "Clubs listed on the vshores.org club pages:\nArt Studio, Backgammon & Board Game Club, Ballroom Dance Club, Billiards, Bocce Club, Book Club, Bowling Club, Bridge Club, Brooklyn Club, Canasta Club, Cancer Outreach, Cinema Club, Coffee House Music Club, Current Events & More, Let's Dance Club, Dog Lovers, Golf, Harmony Club, Jewish Heritage Club, Kabbalah, Men's Club, Mind, Body, Yoga, Parkinson's Support, Photography Club, Pickleball Club, Ping Pong Club, Singles Social Club, Sports Club, Tennis Club, Thinkers, Tinkers, and I, Valencia Valentines, Veterans Club, Women's Club, Women's Current Events.\nOpen a club page on vshores.org for meeting details.",
+      "keywords": [
+        "backgammon",
+        "ballroom",
+        "billiards",
+        "board",
+        "bocce",
+        "body",
+        "book",
+        "bowling",
+        "bridge",
+        "brooklyn",
+        "canasta",
+        "cancer",
+        "cinema",
+        "club",
+        "clubs",
+        "coffee",
+        "current",
+        "dance",
+        "events",
+        "game",
+        "golf",
+        "groups",
+        "harmony",
+        "heritage",
+        "house",
+        "jewish",
+        "join",
+        "kabbalah",
+        "lovers",
+        "mind",
+        "more",
+        "music",
+        "organization",
+        "organizations",
+        "outreach",
+        "parkinson",
+        "photography",
+        "pickleball",
+        "ping",
+        "pong",
+        "singles",
+        "social",
+        "sports",
+        "studio",
+        "support",
+        "tennis",
+        "thinkers",
+        "tinkers",
+        "valencia",
+        "valentines",
+        "veterans",
+        "women",
+        "yoga"
+      ],
+      "source_url": "https://www.vshores.org/clubs/",
+      "source_name": "vshores.org - Clubs A - C",
+      "captured_at": "2026-12-24T11:48:17-05:00",
+      "items": [
+        {
+          "label": "Art Studio"
+        },
+        {
+          "label": "Backgammon & Board Game Club"
+        },
+        {
+          "label": "Ballroom Dance Club"
+        },
+        {
+          "label": "Billiards"
+        },
+        {
+          "label": "Bocce Club"
+        },
+        {
+          "label": "Book Club"
+        },
+        {
+          "label": "Bowling Club"
+        },
+        {
+          "label": "Bridge Club"
+        },
+        {
+          "label": "Brooklyn Club"
+        },
+        {
+          "label": "Canasta Club"
+        },
+        {
+          "label": "Cancer Outreach"
+        },
+        {
+          "label": "Cinema Club"
+        },
+        {
+          "label": "Coffee House Music Club"
+        },
+        {
+          "label": "Current Events & More"
+        },
+        {
+          "label": "Let's Dance Club"
+        },
+        {
+          "label": "Dog Lovers"
+        },
+        {
+          "label": "Golf"
+        },
+        {
+          "label": "Harmony Club"
+        },
+        {
+          "label": "Jewish Heritage Club"
+        },
+        {
+          "label": "Kabbalah"
+        },
+        {
+          "label": "Men's Club"
+        },
+        {
+          "label": "Mind, Body, Yoga"
+        },
+        {
+          "label": "Parkinson's Support"
+        },
+        {
+          "label": "Photography Club"
+        },
+        {
+          "label": "Pickleball Club"
+        },
+        {
+          "label": "Ping Pong Club"
+        },
+        {
+          "label": "Singles Social Club"
+        },
+        {
+          "label": "Sports Club"
+        },
+        {
+          "label": "Tennis Club"
+        },
+        {
+          "label": "Thinkers, Tinkers, and I"
+        },
+        {
+          "label": "Valencia Valentines"
+        },
+        {
+          "label": "Veterans Club"
+        },
+        {
+          "label": "Women's Club"
+        },
+        {
+          "label": "Women's Current Events"
+        }
+      ]
+    },
+    {
+      "id": "shows-social",
+      "topic": "shows",
+      "title": "HOA Social Events",
+      "text": "Listed on the HOA Social Events page:\nBingo\nNew Years Eve Party\n\nDates and details are on the flyers on that page.",
+      "keywords": [
+        "activities",
+        "announcements",
+        "bingo",
+        "concert",
+        "entertainment",
+        "events",
+        "party",
+        "series",
+        "show",
+        "shows",
+        "social",
+        "tickets",
+        "years"
+      ],
+      "source_url": "https://www.vshores.org/social-events/",
+      "source_name": "vshores.org - HOA Social Events",
+      "captured_at": "2026-12-24T11:48:17-05:00"
+    },
+    {
+      "id": "shows-entertainment",
+      "topic": "shows",
+      "title": "HOA Entertainment Shows",
+      "text": "Listed on the HOA Entertainment Shows page:\nWINTER SERIES\nSINGLE SHOW, NOT A PART OF THE WINTER SERIES\nDISCO TO MOTOWN\nCOMEDY NIGHT 2027\nSTAY HAPPY, HEALTHY & ENTERTAINED\n\nDates and details are on the flyers on that page.",
+      "keywords": [
+        "activities",
+        "announcements",
+        "bingo",
+        "comedy",
+        "concert",
+        "disco",
+        "entertained",
+        "entertainment",
+        "events",
+        "happy",
+        "healthy",
+        "motown",
+        "night",
+        "part",
+        "party",
+        "series",
+        "show",
+        "shows",
+        "single",
+        "social",
+        "stay",
+        "tickets",
+        "winter"
+      ],
+      "source_url": "https://www.vshores.org/hoa-shows/",
+      "source_name": "vshores.org - HOA Entertainment Shows",
+      "captured_at": "2026-12-24T11:48:17-05:00"
+    },
+    {
+      "id": "shows-activities",
+      "topic": "shows",
+      "title": "HOA Activities and Announcements",
+      "text": "The HOA Activities and Announcements page does not list any items in text right now. Check the page for flyers.",
+      "keywords": [
+        "activities",
+        "announcements",
+        "bingo",
+        "concert",
+        "entertainment",
+        "events",
+        "party",
+        "series",
+        "show",
+        "shows",
+        "social",
+        "tickets"
+      ],
+      "source_url": "https://www.vshores.org/hoa-activities-and-announcements/",
+      "source_name": "vshores.org - HOA Activities and Announcements",
+      "captured_at": "2026-12-24T11:48:17-05:00"
+    },
+    {
+      "id": "fitness-upcoming",
+      "topic": "fitness",
+      "title": "Fitness Classes",
+      "text": "Fitness and activity sessions in the home page's Upcoming Events list:\nFriday, December 25, 2026, 8 AM to 9 AM  Body Sculpt Intervals\nFriday, December 25, 2026, 9 AM to 10 AM  Cardio Strength Lite\nFriday, December 25, 2026, 10 AM to 11 AM  Let's Dance Club\nFriday, December 25, 2026, 1 PM to 1:50 PM  Stretch & Balance\nFriday, December 25, 2026, 3 PM to 5 PM  Ping Pong\nSaturday, December 26, 2026, 8:30 AM to 9:30 AM  Mix It Up\n\nThe monthly Fitness Calendar is posted as an image on the Fitness Calendar page.",
+      "keywords": [
+        "aerobics",
+        "cardio",
+        "class",
+        "classes",
+        "exercise",
+        "fitness",
+        "gym",
+        "sculpt",
+        "stretch",
+        "workout",
+        "yoga",
+        "zumba"
+      ],
+      "source_url": "https://www.vshores.org/fitness-classes/",
+      "source_name": "vshores.org - Fitness Calendar",
+      "captured_at": "2026-12-24T11:48:17-05:00"
+    },
+    {
+      "id": "sports-overview",
+      "topic": "sports",
+      "title": "Sports at Valencia Shores",
+      "text": "Concerned about the recent rain? Find out about the Court Conditions An evening of relaxing fun can be had with Valencia Shores largest sporting club: Bocce Club Bocce Intramural Calendar Golf Reservations with the Valencia Shores Golf club Join the fun of the fastest growing sport in America... Pickleball Find out more about Tennis at Valencia Shores Join the fun and make a Tennis Reservation at Valencia Shores Tired of the heat? Enjoy a round inside of our beautiful, recently renovated fitness center with a round of Table Tennis or racquetball. Water Volleyball every Tuesday from 3;00 - 5:00 PM in the Athletic pool. Just show up to join in the fun and the excitement Find out about all the various Sanctioned Sports Leagues that Valencia Shores residents enjoy Find out about the proposed modernization & updates to our Outdoor Recreational Facilities from the definitive source of information, the Sports Task Force This page maintained by the Outdoor Sports Committee.",
+      "keywords": [
+        "bocce",
+        "golf",
+        "leagues",
+        "pickleball",
+        "racquetball",
+        "reservation",
+        "sports",
+        "table tennis",
+        "tennis",
+        "volleyball"
+      ],
+      "source_url": "https://www.vshores.org/sports/",
+      "source_name": "vshores.org - Sports",
+      "captured_at": "2026-12-24T11:48:17-05:00"
+    },
+    {
+      "id": "office-hours",
+      "topic": "office",
+      "title": "Management Office Hours & Notices",
+      "text": "Management Office: (561) 434-9669\nSocial Hall, 7751 Valencia Shores Drive, Lake Worth, FL 33467\nOffice Hours:\nMonday - Friday 9:00am - 5:00pm\nSaturday & Sunday 9:00am - 3:00pm\n\nNotices on the home page:\nThe Board of Directors meets every month on the fourth Thursday from 7pm to 9pm in the Social Hall.\nCheck the Calendar for any changes",
+      "keywords": [
+        "association",
+        "board",
+        "closed",
+        "hours",
+        "management",
+        "meeting",
+        "notice",
+        "notices",
+        "office"
+      ],
+      "source_url": "https://www.vshores.org/home/",
+      "source_name": "vshores.org - Home",
+      "captured_at": "2026-12-24T11:48:17-05:00"
+    },
+    {
+      "id": "about-community",
+      "topic": "about",
+      "title": "About Valencia Shores",
+      "text": "A premier active adult community where you live life to the fullest! With 1,143 homes spread out over 450 beautifully landscaped acres, it’s the largest over-55 community constructed by GL Homes in Palm Beach County. Over 45 clubs and organizations in which to participate; high caliber live entertainment in the beautiful social hall with three screens for great sightlines; tennis, pickleball, and racquetball; a separate fitness and aerobics center with staff for personal training; spacious card rooms for mah jongg, cards, dominoes; hair and nail salon; café, etc.",
+      "keywords": [
+        "about",
+        "acres",
+        "amenities",
+        "community",
+        "homes",
+        "shores",
+        "valencia"
+      ],
+      "source_url": "https://www.vshores.org/about-valencia-shores-1/",
+      "source_name": "vshores.org - About Valencia Shores",
+      "captured_at": "2026-12-24T11:48:17-05:00"
+    }
+  ]
+}

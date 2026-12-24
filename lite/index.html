@@ -1,0 +1,571 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="robots" content="noindex">
+<title>Valencia Shores Virtual Librarian Lite (private draft)</title>
+<style>
+  * { box-sizing: border-box; }
+  [hidden] { display: none !important; }
+  html, body { margin: 0; background: #000; color: #fff; font-family: "Segoe UI", Roboto, Arial, sans-serif; }
+  :root { --barh: 76px; --fs: clamp(18px, 1.7vw, 40px); }
+  header { background: #1b1464; padding: 2vh 4vw; display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: 1vh; border-bottom: 6px solid #ffd400; }
+  header h1 { margin: 0; font-size: clamp(24px, 3.2vw, 60px); }
+  header .sub { font-size: clamp(16px, 1.7vw, 32px); color: #ffd400; font-weight: 700; }
+  main { padding: 3vh 4vw 2vh; }
+  h2 { margin: 0; font-size: clamp(24px, 2.6vw, 50px); }
+  .banner { background: #141414; border: 3px solid #ffd400; border-radius: 14px; padding: 1.4vh 2vw; font-weight: 800; font-size: clamp(16px, 1.5vw, 30px); color: #ffd400; }
+  .stale { background: #2a0000; border: 4px solid #ff2a2a; border-radius: 14px; padding: 1.4vh 2vw; font-weight: 900; color: #fff; font-size: clamp(17px, 1.6vw, 32px); margin-bottom: 2vh; }
+  .asof { font-weight: 800; color: #9ad8ff; font-size: clamp(16px, 1.5vw, 30px); margin: 1.2vh 0; }
+  button:focus, input:focus, a:focus, summary:focus { outline: 5px solid #fff; outline-offset: 3px; }
+
+  /* Intro */
+  .intro { background: #141414; border: 3px solid #555; border-left: 16px solid #ffd400; border-radius: 18px; padding: 2.2vh 2vw; font-size: var(--fs); margin-bottom: 2.4vh; }
+  .intro p { margin: .4em 0; line-height: 1.35; font-weight: 700; }
+  .intro .big { font-weight: 900; font-size: 1.2em; color: #ffd400; }
+
+  /* Ask box */
+  form.ask { display: flex; gap: 12px; flex-wrap: wrap; align-items: stretch; margin: 1.6vh 0; }
+  form.ask label { flex-basis: 100%; color: #ffd400; font-weight: 900; font-size: clamp(20px, 2vw, 40px); }
+  form.ask input { flex: 1 1 240px; min-height: 68px; font: inherit; font-size: clamp(20px, 2vw, 40px); font-weight: 700; color: #fff; background: #000; border: 4px solid #ffd400; border-radius: 14px; padding: .3em .6em; min-width: 0; }
+  form.ask button { font: inherit; font-weight: 900; border: 0; border-radius: 14px; min-height: 68px; padding: 8px 26px; font-size: clamp(20px, 2vw, 40px); cursor: pointer; }
+  #bAsk { background: #00e676; color: #000; }
+  #bMic { background: #ffd400; color: #000; }
+  #bHome { background: #fff; color: #000; }
+
+  /* Topic buttons */
+  .topics-h { color: #ffd400; font-weight: 900; font-size: clamp(20px, 2vw, 40px); margin: 2vh 0 1vh; }
+  .topics { display: grid; gap: 12px; grid-template-columns: repeat(2, 1fr); }
+  button.topic { font: inherit; font-weight: 900; font-size: clamp(19px, 1.9vw, 38px); background: #1b1464; color: #fff; border: 4px solid #ffd400; border-radius: 16px; min-height: 76px; padding: 10px 14px; cursor: pointer; text-align: center; }
+  button.topic:active, button.topic.on { background: #ffd400; color: #000; }
+
+  /* Results */
+  .res-h { display: flex; align-items: center; justify-content: space-between; gap: 2vw; flex-wrap: wrap; margin: 2.4vh 0 1.2vh; }
+  .results { display: grid; gap: 2vh 2vw; grid-template-columns: 1fr; }
+  .card { font-size: var(--fs); background: #141414; border: 3px solid #555; border-left: 16px solid #4fc3f7; border-radius: 18px; padding: 2.2vh 2vw; cursor: pointer; min-width: 0; }
+  .card.key { border-left-color: #ffd400; } .card.warn { border-color: #ff2a2a; border-left-color: #ff2a2a; }
+  .card.speaking, .unit.speaking { box-shadow: 0 0 0 6px #00e676; }
+  .chead { display: flex; justify-content: space-between; align-items: center; gap: 12px; flex-wrap: wrap; margin-bottom: 1.2vh; }
+  .badge { display: inline-block; font-weight: 900; padding: 4px 14px; border-radius: 10px; letter-spacing: 1px; font-size: .7em; }
+  .b-yel { background: #ffd400; color: #000; } .b-red { background: #ff2a2a; color: #fff; } .b-grn { background: #00e676; color: #000; }
+  button.enl, button.readc { font: inherit; font-weight: 800; font-size: .75em; border-radius: 12px; min-height: 52px; padding: 4px 16px; cursor: pointer; }
+  button.enl { background: #333; color: #fff; border: 2px solid #888; }
+  button.readc { background: #ffd400; color: #000; border: 0; font-weight: 900; }
+  button.readc.stop { background: #ff2a2a; color: #fff; }
+  .title { font-weight: 900; font-size: 1.25em; line-height: 1.15; margin-bottom: 1vh; }
+  .ovtitle { display: none; }
+  .lines { display: grid; gap: .5vh; }
+  .ln { line-height: 1.35; font-weight: 700; overflow-wrap: anywhere; white-space: pre-wrap; }
+  .ln.hd { color: #ffd400; font-weight: 900; margin-top: .4em; }
+  .ln.sub { padding-left: 1em; }
+  .ev { display: grid; grid-template-columns: auto 1fr; gap: .2em .8em; background: #000; border: 2px solid #444; border-radius: 12px; padding: .45em .7em; margin-bottom: .5em; }
+  .ev .t { color: #ffd400; font-weight: 900; white-space: nowrap; }
+  .ev .n { font-weight: 900; }
+  .ev .r { color: #e0e0e0; font-weight: 700; grid-column: 2; }
+  .ph { display: flex; justify-content: space-between; gap: .8em; flex-wrap: wrap; border-bottom: 2px solid #333; padding: .35em 0; }
+  .ph .l { font-weight: 800; }
+  .ph a.tel { color: #ffd400; font-weight: 900; text-decoration: underline; white-space: nowrap; }
+  .court { display: flex; justify-content: space-between; gap: .8em; flex-wrap: wrap; align-items: center; background: #000; border: 2px solid #444; border-radius: 12px; padding: .45em .7em; margin-bottom: .5em; }
+  .court .cn { font-weight: 900; }
+  .court .cs { font-weight: 900; padding: 2px 14px; border-radius: 10px; }
+  .court .note { flex-basis: 100%; color: #e0e0e0; font-weight: 700; font-size: .9em; }
+  .open { background: #00e676; color: #000; } .closed { background: #ff2a2a; color: #fff; } .other { background: #ffd400; color: #000; }
+  .chips { display: flex; flex-wrap: wrap; gap: .4em; }
+  .chip { background: #000; border: 2px solid #4fc3f7; border-radius: 999px; padding: .15em .7em; font-weight: 800; }
+  .src { margin-top: 1.4vh; padding-top: 1vh; border-top: 2px solid #333; font-size: .85em; font-weight: 800; color: #e0e0e0; }
+  .src a { color: #9ad8ff; font-weight: 900; }
+  .src .asof { color: #9ad8ff; margin: .3em 0 0; font-size: 1em; }
+  .nomatch .topics { margin-top: 1.4vh; }
+
+  footer { padding: 2vh 4vw 3vh; font-size: clamp(14px, 1.3vw, 24px); color: #bbb; border-top: 2px solid #333; margin-top: 3vh; }
+
+  @media (orientation: portrait) {
+    :root { --fs: clamp(18px, 4.8vw, 48px); --barh: 134px; }
+    .ev { grid-template-columns: 1fr; } .ev .r { grid-column: 1; }
+    main { padding: 2vh 3vw; }
+    .card, .intro { padding: 2.2vh 5vw; }
+    h2 { font-size: clamp(24px, 6.4vw, 76px); }
+    .banner, .asof { font-size: clamp(16px, 3.8vw, 40px); }
+    .topics { grid-template-columns: 1fr; }
+    .results { grid-template-columns: 1fr; }
+    form.ask button { flex: 1 1 40%; }
+  }
+  @media (orientation: landscape) {
+    header { padding: 1.2vh 3vw; }
+    header h1 { font-size: clamp(18px, 5vh, 60px); }
+    header .sub { font-size: clamp(12px, 2.8vh, 32px); }
+    main { padding: 1vh 2.5vw; }
+    .card { padding: 2vh 1.6vw; border-left-width: 1.2vw; }
+    .topics { grid-template-columns: repeat(5, 1fr); }
+    .results.multi { grid-template-columns: repeat(2, 1fr); }
+    .results.multi .card.wide { grid-column: 1 / -1; }
+  }
+  @media (orientation: landscape) and (min-width: 1500px) { .results.multi { grid-template-columns: repeat(3, 1fr); } }
+
+  /* Enlarged card view: stops above the fixed bar */
+  .overlay { position: fixed; top: 0; left: 0; right: 0; bottom: calc(var(--barh) + env(safe-area-inset-bottom, 0px)); z-index: 40; background: rgba(0,0,0,.94); display: none; align-items: flex-start; justify-content: center; padding: 7vh 4vw 3vh; overflow-y: auto; -webkit-overflow-scrolling: touch; }
+  .overlay.show { display: flex; }
+  .overlay #ovbox { margin: auto 0; width: 100%; display: flex; justify-content: center; }
+  .overlay .card { width: 100%; max-width: 1400px; cursor: default; font-size: calc(var(--fs) * 1.3); padding: 3vh 3vw; }
+  .overlay .ovtitle { display: block; }
+  .overlay .hint { position: absolute; top: 1.5vh; right: 3vw; color: #ffd400; font-weight: 800; font-size: clamp(16px, 1.6vw, 30px); }
+
+  /* Fixed bottom control bar, outside any scroll area */
+  body { padding-bottom: calc(var(--barh) + env(safe-area-inset-bottom, 0px)); }
+  .bar { position: fixed; left: 0; right: 0; bottom: 0; z-index: 100; min-height: var(--barh); padding: 8px 2vw calc(8px + env(safe-area-inset-bottom, 0px)); background: #1b1464; border-top: 4px solid #ffd400; display: flex; align-items: center; justify-content: space-between; gap: 10px; flex-wrap: wrap; }
+  .bar-stat { color: #00e676; font-weight: 800; font-size: clamp(15px, 1.5vw, 28px); flex: 1 1 200px; min-width: 0; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+  .bar-stat.err { color: #ff6b6b; } .bar-stat.idle { color: #ffd400; }
+  .bar-btns { display: flex; gap: 8px; flex-wrap: nowrap; }
+  .bar button { font: inherit; font-weight: 900; border: 0; border-radius: 12px; min-height: 52px; min-width: 52px; padding: 6px 14px; font-size: clamp(15px, 1.5vw, 28px); cursor: pointer; }
+  .bar button:disabled { opacity: .35; cursor: default; }
+  .b-read { background: #ffd400; color: #000; } .b-pause { background: #ff2a2a; color: #fff; } .b-resume { background: #00e676; color: #000; }
+  .b-close { background: #fff; color: #000; } .b-dbg { background: #333; color: #ccc; font-weight: 700 !important; }
+  .b-dbg[aria-pressed="true"] { background: #9effa0; color: #000; }
+  @media (orientation: portrait) { .bar-stat { flex-basis: 100%; } .bar-btns { width: 100%; justify-content: space-between; } .bar button { flex: 1 1 auto; padding: 6px 6px; } }
+  .dbg { position: fixed; left: 0; right: 0; bottom: calc(var(--barh) + env(safe-area-inset-bottom, 0px)); z-index: 90; max-height: 30vh; display: flex; flex-direction: column; background: #0a0a0a; border-top: 3px solid #9effa0; color: #9effa0; font: 13px/1.35 monospace; }
+  .dbg[hidden] { display: none; }
+  .dbg-bar { display: flex; gap: 8px; align-items: center; padding: 4px 10px; color: #9effa0; font-weight: 700; }
+  .dbg-bar button { font: 700 13px monospace; background: #9effa0; color: #000; border: 0; border-radius: 6px; padding: 6px 10px; min-height: 34px; }
+  .dbg-status { padding: 4px 10px; color: #fff; border-bottom: 1px solid #333; white-space: pre-wrap; }
+  .dbg-log { padding: 4px 10px; overflow: auto; white-space: pre-wrap; }
+  .dbg-log .e { color: #ff6b6b; } .dbg-log .w { color: #ffd400; }
+</style>
+</head>
+<body>
+<header>
+  <h1>Virtual Librarian Lite</h1>
+  <div class="sub">Valencia Shores &middot; Public information helper</div>
+</header>
+<main>
+  <div class="stale" id="stale" role="alert" hidden>&#9888; Snapshot may be out of date. <span id="staleWhy"></span></div>
+  <div class="banner" id="dataState">Loading public information&hellip;</div>
+
+  <section class="intro" id="intro" aria-labelledby="introTitle">
+    <p class="big" id="introTitle">Welcome to the Virtual Librarian Lite.</p>
+    <p>This is an <u>unofficial</u> helper for finding public information from the vshores.org website. It is <u>not</u> the HOA&rsquo;s official site.</p>
+    <p>Type a question, or tap a topic button. Answers come from a saved copy of the public vshores.org pages, and each answer shows its source and when it was saved.</p>
+    <p>Tap <b>Read answer</b> to hear an answer read aloud.</p>
+  </section>
+
+  <form class="ask" id="askForm" role="search" autocomplete="off">
+    <label for="q">Ask a question</label>
+    <input id="q" name="q" type="search" enterkeyhint="search" placeholder="For example: What time does the bistro open?">
+    <button type="submit" id="bAsk">&#128269; Ask</button>
+    <button type="button" id="bMic" hidden>&#127908; Speak</button>
+    <button type="button" id="bHome">&#8962; Start</button>
+  </form>
+
+  <div class="topics-h" id="topicsH">Or choose a topic</div>
+  <div class="topics" id="topics" aria-label="Topics"></div>
+
+  <section id="resultsSec" hidden aria-live="polite">
+    <div class="res-h"><h2 id="resTitle">Answer</h2></div>
+    <div class="results" id="results"></div>
+  </section>
+</main>
+<div class="overlay" id="overlay" aria-modal="true" role="dialog"><div class="hint">Enlarged view. Tap outside, press Back, or use Close below</div><div id="ovbox"></div></div>
+<div class="dbg" id="dbg" hidden><div class="dbg-bar">DEBUG <button type="button" id="dbgTest">Test speech</button><button type="button" id="dbgClear">Clear log</button></div><div class="dbg-status" id="dbgStatus">starting&hellip;</div><div class="dbg-log" id="dbgLog"></div></div>
+<nav class="bar" id="bar" aria-label="Speech controls">
+  <div class="bar-stat" id="barStat" aria-live="polite">Ready</div>
+  <div class="bar-btns">
+    <button type="button" id="bRead" class="b-read">&#128264; Read answer</button>
+    <button type="button" id="bPause" class="b-pause" disabled>&#10074;&#10074; Pause</button>
+    <button type="button" id="bResume" class="b-resume" disabled>&#9654; Resume</button>
+    <button type="button" id="bClose" class="b-close">&#10005; Close</button>
+    <button type="button" id="bDbg" class="b-dbg" aria-pressed="false">Debug</button>
+  </div>
+</nav>
+<footer>Unofficial helper using public information from vshores.org only. No resident directory information is included.</footer>
+<!-- INLINE_DATA_START -->
+<!-- INLINE_DATA_END -->
+<script>
+var DBG_Q = [];
+function dbg(msg, cls){ var t = new Date(); var line = ('0'+t.getMinutes()).slice(-2)+':'+('0'+t.getSeconds()).slice(-2)+'.'+('00'+t.getMilliseconds()).slice(-3)+'  '+msg;
+  var log = document.getElementById('dbgLog'); if (!log) { DBG_Q.push([line, cls]); return; }
+  var d = document.createElement('div'); if (cls) d.className = cls; d.textContent = line; log.appendChild(d); log.scrollTop = log.scrollHeight; }
+window.onerror = function(m, src, ln, col){ dbg('JS ERROR: ' + m + ' (line ' + ln + ':' + col + ')', 'e'); };
+</script>
+<script>
+(function(){
+  for (var q = 0; q < DBG_Q.length; q++) { dbg(DBG_Q[q][0].slice(12), DBG_Q[q][1]); } DBG_Q = [];
+  var $ = function(id){ return document.getElementById(id); };
+  var synth = window.speechSynthesis || null;
+  var KEEP = [], unlocked = false, lastEvent = 'none', lastError = 'none', lastTapTrusted = '-';
+  var token = 0, sess = null;
+  var bRead = $('bRead'), bPause = $('bPause'), bResume = $('bResume'), bClose = $('bClose'), bDbg = $('bDbg'), barStat = $('barStat');
+  var ov = $('overlay'), ovbox = $('ovbox'), openCardEl = null, lastCard = null;
+  var DATA = null, DATA_HOW = '', lastAnswerCards = [];
+  var canSpeak = !!synth && typeof SpeechSynthesisUtterance !== 'undefined';
+  dbg('page loaded, UA: ' + navigator.userAgent);
+  dbg('protocol: ' + location.protocol + '  speechSynthesis present: ' + !!synth);
+
+  // ================= Data loading: inline first if present, else fetch public-data.json =================
+  function loadData(){
+    var inl = $('inlineData');
+    if (inl) { try { DATA = JSON.parse(inl.textContent); DATA_HOW = 'inline'; dbg('data: inline'); return Promise.resolve(DATA); } catch (e) { dbg('inline data parse error: ' + e.message, 'e'); } }
+    if (window.VS_LITE_DATA) { DATA = window.VS_LITE_DATA; DATA_HOW = 'inline'; return Promise.resolve(DATA); }
+    return fetch('public-data.json', { cache: 'no-store' }).then(function(r){ if (!r.ok) throw new Error('HTTP ' + r.status); return r.json(); })
+      .then(function(j){ DATA = j; DATA_HOW = 'fetch'; dbg('data: fetched public-data.json'); return j; });
+  }
+
+  // ================= Dates (America/New_York) =================
+  function etDate(d){ try { return new Intl.DateTimeFormat('en-CA', { timeZone: 'America/New_York', year: 'numeric', month: '2-digit', day: '2-digit' }).format(d); } catch (e) { return d.toISOString().slice(0, 10); } }
+  function asOfLabel(){ return DATA && (DATA.generated_at_label || DATA.generated_at) || 'unknown time'; }
+
+  // ================= Rendering helpers =================
+  function esc(s){ return String(s == null ? '' : s).replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;').replace(/"/g, '&quot;'); }
+  function linkPhones(s){ return esc(s).replace(/(\(?\b\d{3}\)?[-. ]\d{3}[-. ]\d{4}\b)/g, function(m){ return '<a class="tel" href="tel:' + m.replace(/\D/g, '') + '">' + m + '</a>'; }); }
+  function topicLabel(id){ var t = (DATA.topics || []).filter(function(x){ return x.id === id; })[0]; return t ? t.label : id; }
+
+  function bodyHtml(e){
+    var h = '', i, it;
+    if (e.topic === 'today' && e.items && e.items.length) {
+      var parts = e.text.split('\n\n');
+      h += '<div class="ln hd unit">' + esc(parts[0].split('\n')[0]) + '</div>';
+      for (i = 0; i < e.items.length; i++) { it = e.items[i];
+        h += '<div class="ev unit"><span class="t">' + esc(it.time) + '</span><span class="n">' + esc(it.name) + '</span>' +
+          ((it.room || it.note) ? '<span class="r">' + esc([it.room, it.note].filter(Boolean).join(' - ')) + '</span>' : '') + '</div>'; }
+      for (i = 1; i < parts.length; i++) h += '<div class="ln unit" style="margin-top:.6em">' + esc(parts[i]) + '</div>';
+      return h;
+    }
+    if (e.topic === 'phones' && e.items && e.items.length) {
+      if (e.id === 'phones-all') h += '<div class="ln hd unit">In the event of an emergency dial 911 first.</div>';
+      for (i = 0; i < e.items.length; i++) { it = e.items[i];
+        if (it.heading) { h += '<div class="ln hd unit">' + esc(it.label) + '</div>'; continue; }
+        if (it.address) { h += '<div class="ln sub unit">' + esc(it.label) + '</div>'; continue; }
+        h += '<div class="ph unit' + (it.under ? ' sub' : '') + '"><span class="l">' + esc(it.label) + '</span><span>' +
+          it.phones.map(function(p){ return '<a class="tel" href="tel:' + p.replace(/\D/g, '') + '">' + esc(p) + '</a>'; }).join(', ') + '</span></div>'; }
+      return h;
+    }
+    if (e.topic === 'courts' && e.items && e.items.length) {
+      var first = e.text.split('\n')[0];
+      if (/posted for/.test(first)) h += '<div class="ln hd unit">' + esc(first) + '</div>';
+      for (i = 0; i < e.items.length; i++) { it = e.items[i];
+        var cls = /^open/i.test(it.value) ? 'open' : (/closed/i.test(it.value) ? 'closed' : 'other');
+        h += '<div class="court unit"><span class="cn">' + esc(it.label) + '</span><span class="cs ' + cls + '">' + esc(it.value) + '</span>' +
+          (it.note ? '<span class="note">' + esc(it.note) + '</span>' : '') + '</div>'; }
+      h += '<div class="ln unit" style="margin-top:.6em">Court availability is updated on vshores.org when weather changes conditions.</div>';
+      return h;
+    }
+    if (e.topic === 'clubs' && e.items && e.items.length) {
+      h += '<div class="ln unit">Clubs listed on the vshores.org club pages:</div><div class="chips unit" style="margin-top:.5em">' +
+        e.items.map(function(x){ return '<span class="chip">' + esc(x.label) + '</span>'; }).join('') + '</div>' +
+        '<div class="ln unit" style="margin-top:.6em">Open a club page on vshores.org for meeting details.</div>';
+      return h;
+    }
+    var lines = e.text.split('\n');
+    h += '<div class="lines">';
+    for (i = 0; i < lines.length; i++) { var l = lines[i]; if (!l.trim()) continue;
+      var cls2 = /:$/.test(l.trim()) ? ' hd' : (/^  /.test(l) ? ' sub' : '');
+      h += '<div class="ln unit' + cls2 + '">' + linkPhones(l.trim()) + '</div>'; }
+    return h + '</div>';
+  }
+
+  function cardHtml(e, idx){
+    var wide = (e.topic === 'phones' || e.topic === 'clubs' || e.topic === 'sports') ? ' wide' : '';
+    return '<article class="card' + wide + '" data-id="' + esc(e.id) + '" data-title="' + esc(e.title) + '" data-idx="' + idx + '">' +
+      '<div class="chead"><span class="badge b-yel">' + esc(topicLabel(e.topic).toUpperCase()) + '</span><span>' +
+      '<button class="readc" type="button" aria-label="Read this answer aloud">&#128264; Read</button> ' +
+      '<button class="enl" type="button" aria-label="Enlarge this answer">&#10530; Enlarge</button></span></div>' +
+      '<div class="title unit">' + esc(e.title) + '</div>' +
+      '<div class="title ovtitle">' + esc(e.title) + '</div>' +
+      bodyHtml(e) +
+      '<div class="src unit">Source: <a href="' + esc(e.source_url) + '" target="_blank" rel="noopener">' + esc(e.source_name) + '</a>' +
+      '<div class="asof">As of ' + esc(asOfLabel()) + '</div></div>' +
+      '</article>';
+  }
+
+  function topicButtonsHtml(){
+    return (DATA.topics || []).map(function(t){ return '<button type="button" class="topic" data-topic="' + esc(t.id) + '">' + esc(t.label) + '</button>'; }).join('');
+  }
+
+  // ================= Search =================
+  var STOP = ('a an the is are was were be do does did can could i me my we our you your what whats when where who which how why of to in on at for from with about ' +
+    'and or please tell show give find get there any some it its this that today s').split(' ');
+  var SYN = { number: 'phone', numbers: 'phone', telephone: 'phone', call: 'phone', phones: 'phone',
+    cafe: 'bistro', restaurant: 'bistro', lunch: 'bistro', breakfast: 'bistro', food: 'bistro', deli: 'bistro',
+    pickleball: 'court', tennis: 'court', bocce: 'court', courts: 'court',
+    happen: 'events', happening: 'events', event: 'events', calendar: 'events', schedule: 'events', activities: 'events',
+    emergencies: 'emergency', '911': 'emergency',
+    club: 'clubs', gym: 'fitness', exercise: 'fitness', classes: 'fitness', class: 'fitness',
+    hours: 'hours', open: 'open', closed: 'closed', guardhouse: 'guard', gate: 'guard', guard: 'guard', office: 'office', management: 'management' };
+  function norm(s){ return String(s || '').toLowerCase().replace(/[\u2019']/g, '').replace(/[^a-z0-9]+/g, ' ').trim(); }
+  function stem(w){ if (w.length > 4 && /s$/.test(w) && !/ss$/.test(w)) w = w.slice(0, -1); return SYN[w] || w; }
+  function tokens(s){ return norm(s).split(' ').filter(Boolean).map(stem).filter(function(w){ return STOP.indexOf(w) < 0 || w === 'today'; }); }
+
+  var TOPIC_HINTS = { today: ['today', 'events'], phones: ['phone'], bistro: ['bistro', 'hour'], courts: ['court', 'condition'],
+    emergency: ['emergency'], clubs: ['clubs'], shows: ['show', 'social'], fitness: ['fitness'], sports: ['sport'], office: ['office', 'notice'], about: ['about'] };
+
+  function search(query){
+    var qt = tokens(query), raw = norm(query), out = [], i, j;
+    if (!qt.length) return [];
+    var wantsToday = /\btoday|tonight|this morning|this afternoon\b/.test(raw);
+    for (i = 0; i < DATA.entries.length; i++) {
+      var e = DATA.entries[i], score = 0, matched = 0;
+      var T = tokens(e.title), K = (e.keywords || []).map(function(k){ return tokens(k); }).reduce(function(a, b){ return a.concat(b); }, []), X = tokens(e.text);
+      for (j = 0; j < qt.length; j++) {
+        var w = qt[j], hit = 0;
+        if (T.indexOf(w) >= 0) hit = 5; else if (K.indexOf(w) >= 0) hit = 4; else if (X.indexOf(w) >= 0) hit = 2;
+        if (hit) { matched++; score += hit; }
+      }
+      if (!matched) continue;
+      score += matched * 3;
+      if (matched === qt.length) score += 4;
+      var hints = TOPIC_HINTS[e.topic] || [];
+      for (j = 0; j < hints.length; j++) if (qt.indexOf(hints[j]) >= 0) score += 3;
+      if (e.topic === 'today' && wantsToday) score += 6;
+      if (e.topic === 'today' && !wantsToday && qt.indexOf('events') < 0) score -= 3;
+      if (e.overview) score += (qt.length === 1 && qt[0] === 'phone') ? 6 : -2;
+      if (e.id === 'courts-pros') score -= 2;
+      out.push({ e: e, score: score, matched: matched });
+    }
+    out.sort(function(a, b){ return b.score - a.score; });
+    if (!out.length) return [];
+    var best = out[0];
+    if (best.matched < Math.min(qt.length, 1) || best.score < 6) return [];
+    var keep = out.filter(function(x){ return x.score >= Math.max(6, best.score * 0.6) && x.matched >= Math.ceil(qt.length / 2); });
+    // If the best hit is a whole topic (e.g. "phone numbers"), show that topic's cards.
+    if (hintsMatchTopic(best.e.topic, qt)) keep = DATA.entries.filter(function(x){ return x.topic === best.e.topic; }).map(function(x){ return { e: x, score: 0 }; });
+    return keep.slice(0, 8).map(function(x){ return x.e; });
+  }
+  function hintsMatchTopic(topic, qt){
+    var h = TOPIC_HINTS[topic] || [];
+    if (qt.length > 3) return false;
+    if (topic === 'phones') return qt.indexOf('phone') >= 0 && qt.every(function(w){ return w === 'phone' || w === 'important' || w === 'all' || w === 'list'; });
+    if (topic === 'today') return qt.indexOf('today') >= 0 || (qt.indexOf('events') >= 0 && qt.length <= 2);
+    return qt.length <= 2 && h.some(function(w){ return qt.indexOf(w) >= 0; }) && qt.every(function(w){ return h.indexOf(w) >= 0 || ['hour','condition','social','event','events','class'].indexOf(w) >= 0; });
+  }
+
+  // ================= Views =================
+  function setTopicsOn(id){ var b = document.querySelectorAll('#topics .topic'), i; for (i = 0; i < b.length; i++) b[i].classList.toggle('on', b[i].getAttribute('data-topic') === id); }
+  function showResults(title, entries, opts){
+    opts = opts || {};
+    var sec = $('resultsSec'), box = $('results');
+    $('resTitle').textContent = title;
+    var h = '';
+    for (var i = 0; i < entries.length; i++) h += cardHtml(entries[i], i);
+    box.innerHTML = h;
+    box.className = 'results' + (entries.length > 1 ? ' multi' : '');
+    if (opts.nomatch) {
+      box.innerHTML = '<article class="card warn nomatch" data-title="No match"><div class="title unit">Sorry, I could not find that.</div>' +
+        '<div class="ln unit">No public information in this snapshot matched &ldquo;' + esc(opts.query) + '&rdquo;. Try different words, or choose a topic:</div>' +
+        '<div class="topics">' + topicButtonsHtml() + '</div>' +
+        '<div class="src unit">Source: <a href="https://www.vshores.org/" target="_blank" rel="noopener">vshores.org</a><div class="asof">As of ' + esc(asOfLabel()) + '</div></div></article>';
+      box.className = 'results';
+    }
+    sec.hidden = false;
+    $('intro').hidden = true;
+    lastAnswerCards = Array.prototype.slice.call(box.querySelectorAll('.card'));
+    wireCards(box);
+    if (sess) endSession('Stopped');
+    setBar(canSpeak ? 'Tap Read answer to hear this.' : 'Read aloud is not supported in this browser.', canSpeak ? 'idle' : 'err');
+    try { sec.scrollIntoView({ block: 'start', behavior: 'smooth' }); } catch (e) {}
+    dbg('results: ' + title + ' (' + (opts.nomatch ? 'no match' : entries.length + ' cards') + ')');
+  }
+  function showTopic(id){
+    var list = DATA.entries.filter(function(e){ return e.topic === id; });
+    if (id === 'phones' && list.length > 1) list = list.filter(function(e){ return !e.overview; });
+    setTopicsOn(id);
+    showResults(topicLabel(id), list);
+  }
+  function showHome(){
+    if (sess) endSession('Stopped');
+    if (openCardEl) closeCard();
+    $('resultsSec').hidden = true; $('results').innerHTML = ''; $('intro').hidden = false; $('q').value = '';
+    lastAnswerCards = []; setTopicsOn(null); setBar('Ready', 'idle'); window.scrollTo(0, 0);
+  }
+  function doAsk(query){
+    query = (query || '').trim();
+    if (!query) return;
+    if (!DATA) { showResults('Not loaded', []); return; }
+    setTopicsOn(null);
+    var res = search(query);
+    if (!res.length) showResults('No match for your question', [], { nomatch: true, query: query });
+    else showResults('Answer: ' + query, res);
+  }
+
+  // ================= Speech engine (same approach as hold-the-date / arc-card) =================
+  var voice = null;
+  function pickVoice(){ if (!synth) return; var v = synth.getVoices(), i; voice = null;
+    for (i = 0; i < v.length; i++) if (/^en(-|_)US/i.test(v[i].lang) && v[i].localService) { voice = v[i]; break; }
+    if (!voice) for (i = 0; i < v.length; i++) if (/^en/i.test(v[i].lang)) { voice = v[i]; break; }
+    dbg('voices: ' + v.length + (voice ? ' voice: ' + voice.name : ''), v.length ? '' : 'w'); }
+  if (synth) { pickVoice(); if ('onvoiceschanged' in synth) synth.onvoiceschanged = pickVoice; }
+
+  function clean(t){ return t.replace(/\s+/g, ' ').replace(/&/g, ' and ').trim(); }
+  function setBar(txt, cls){ barStat.textContent = txt; barStat.className = 'bar-stat' + (cls ? ' ' + cls : ''); }
+  function clearHi(){ var h = document.querySelectorAll('.speaking'), i; for (i = 0; i < h.length; i++) h[i].classList.remove('speaking'); }
+  function syncButtons(){
+    var playing = sess && sess.state === 'playing', paused = sess && sess.state === 'paused';
+    bPause.disabled = !playing; bResume.disabled = !paused; bRead.disabled = !canSpeak;
+    bRead.innerHTML = '&#128264; Read answer';
+    var rb = document.querySelectorAll('button.readc'), i; for (i = 0; i < rb.length; i++) { var on = sess && sess.btn === rb[i];
+      rb[i].classList.toggle('stop', !!on); rb[i].innerHTML = on ? '&#9632; Stop' : '&#128264; Read'; }
+    status();
+  }
+  function hush(){ if (synth && (synth.speaking || synth.pending)) synth.cancel(); }
+  function endSession(msg, cls){ token++; hush(); clearHi(); sess = null; setBar(msg || 'Stopped', cls || 'idle'); syncButtons(); }
+  function speakChunk(i, myTok){
+    if (!sess || myTok !== token) return;
+    sess.idx = i; clearHi();
+    if (i >= sess.chunks.length) { endSession('Done. Tap Read answer to hear it again.'); return; }
+    if (sess.cards[i]) { sess.cards[i].classList.add('speaking'); try { sess.cards[i].scrollIntoView({ block: 'center' }); } catch (e) {} }
+    setBar('Reading ' + sess.label + ': part ' + (i + 1) + ' of ' + sess.chunks.length);
+    var u = new SpeechSynthesisUtterance(sess.chunks[i]);
+    if (voice && synth.getVoices().length) { try { u.voice = voice; } catch (e) { dbg('voice not accepted, using default', 'w'); } }
+    u.lang = voice ? voice.lang : 'en-US'; u.rate = 0.9; u.volume = 1;
+    KEEP.push(u); if (KEEP.length > 30) KEEP.shift();
+    var started = false;
+    u.onstart = function(){ started = true; unlocked = true; lastEvent = 'start #' + i; dbg('onstart #' + i); status(); };
+    u.onend = function(){ lastEvent = 'end #' + i; dbg('onend #' + i); if (myTok !== token) return; speakChunk(i + 1, myTok); };
+    u.onerror = function(ev){ lastError = (ev && ev.error) || 'unknown'; var benign = lastError === 'interrupted' || lastError === 'canceled';
+      dbg('onerror #' + i + ': ' + lastError, benign ? 'w' : 'e'); status();
+      if (myTok !== token || benign) return;
+      endSession(lastError === 'not-allowed' ? 'Speech was blocked by the browser. Tap Read answer again.' : 'Speech error (' + lastError + '). Tap Read answer to try again.', 'err'); };
+    try { synth.speak(u); dbg('speak() #' + i); } catch (err) { dbg('speak() threw: ' + err.message, 'e'); endSession('Speech error. Tap Read answer to try again.', 'err'); return; }
+    setTimeout(function(){ if (myTok === token && sess && sess.state === 'playing' && sess.idx === i && !started && !synth.speaking) { dbg('watchdog: nothing spoken 4 s after speak() #' + i, 'e'); endSession('No speech came out. Check volume, then tap Read answer again.', 'err'); } }, 4000);
+  }
+  // Must be called synchronously from a tap handler (Android Chrome user-gesture rule)
+  function start(newSess){
+    if (!canSpeak) { setBar('Read aloud is not supported in this browser.', 'err'); return; }
+    synth.getVoices(); if (synth.paused) synth.resume(); hush();
+    token++; sess = newSess; sess.state = 'playing'; sess.idx = 0; syncButtons();
+    speakChunk(0, token);
+  }
+  function pause(){ if (!sess || sess.state !== 'playing') return; token++; sess.state = 'paused'; hush(); dbg('paused at #' + sess.idx);
+    setBar('Paused (part ' + (sess.idx + 1) + ' of ' + sess.chunks.length + '). Tap Resume.', 'idle'); syncButtons(); }
+  function resume(){ if (!sess || sess.state !== 'paused') return; synth.getVoices(); if (synth.paused) synth.resume(); hush();
+    token++; sess.state = 'playing'; dbg('resume at #' + sess.idx); syncButtons(); speakChunk(sess.idx, token); }
+
+  // Spoken form: phone numbers digit by digit, times and codes made readable
+  var DIG = ['zero','one','two','three','four','five','six','seven','eight','nine'];
+  function spokenPhone(m){ var d = m.replace(/\D/g, ''); var parts = d.length === 10 ? [d.slice(0,3), d.slice(3,6), d.slice(6)] : [d];
+    return parts.map(function(p){ return p.split('').map(function(c){ return DIG[+c]; }).join(' '); }).join(', '); }
+  function speakable(t){
+    t = clean(t);
+    t = t.replace(/\(?\b\d{3}\)?[-. ]\d{3}[-. ]\d{4}\b/g, spokenPhone);
+    t = t.replace(/\b911\b/g, 'nine one one');
+    t = t.replace(/\bMPR\b/g, 'M P R');
+    t = t.replace(/\s+-\s+/g, ', ');
+    return t;
+  }
+  function cardSession(cards, label, btn){
+    var s = { label: label, chunks: [], cards: [], btn: btn || null }, i, j;
+    for (i = 0; i < cards.length; i++) {
+      var units = cards[i].querySelectorAll('.unit'), titleDone = false;
+      for (j = 0; j < units.length; j++) { var u = units[j];
+        if (u.classList.contains('ovtitle')) continue;
+        if (u.closest('.src')) { s.chunks.push(speakable('Source: ' + (u.querySelector('a') ? u.querySelector('a').textContent : '') + '. As of ' + asOfLabel() + '.')); s.cards.push(cards[i]); continue; }
+        var txt = u.classList.contains('chips') ? Array.prototype.map.call(u.querySelectorAll('.chip'), function(c){ return c.textContent; }).join(', ') : u.textContent;
+        if (u.classList.contains('ev')) { var t = u.querySelector('.t'), n = u.querySelector('.n'), r = u.querySelector('.r');
+          txt = (t ? t.textContent : '') + ', ' + (n ? n.textContent : '') + (r ? ', ' + r.textContent : ''); }
+        if (u.classList.contains('court')) { var cn = u.querySelector('.cn'), cs = u.querySelector('.cs'), no = u.querySelector('.note');
+          txt = (cn ? cn.textContent : '') + ': ' + (cs ? cs.textContent : '') + (no ? '. ' + no.textContent : ''); }
+        if (u.classList.contains('ph')) { var l = u.querySelector('.l'), p = u.querySelector('span:last-child'); txt = (l ? l.textContent : '') + ': ' + (p ? p.textContent : ''); }
+        txt = speakable(txt); if (!txt) continue;
+        s.chunks.push(txt); s.cards.push(u.classList.contains('title') ? cards[i] : u);
+      }
+    }
+    if (!s.chunks.length) { s.chunks.push('There is no answer to read yet. Choose a topic or ask a question.'); s.cards.push(null); }
+    return s;
+  }
+  function introSession(){
+    var ps = $('intro').querySelectorAll('p'), s = { label: 'introduction', chunks: [], cards: [], btn: null }, i;
+    for (i = 0; i < ps.length; i++) { s.chunks.push(speakable(ps[i].textContent)); s.cards.push($('intro')); }
+    s.chunks.push(speakable($('dataState').textContent)); s.cards.push(null);
+    return s;
+  }
+  function currentSession(btn){
+    if (openCardEl) return cardSession([openCardEl], 'this answer', btn);
+    if (!$('resultsSec').hidden && lastAnswerCards.length) return cardSession(lastAnswerCards, lastAnswerCards.length > 1 ? 'the answers' : 'the answer', btn);
+    return introSession();
+  }
+
+  bRead.addEventListener('click', function(e){ lastTapTrusted = String(e.isTrusted); dbg('bar Read answer (isTrusted=' + e.isTrusted + ')'); start(currentSession(null)); });
+  bPause.addEventListener('click', function(){ pause(); });
+  bResume.addEventListener('click', function(e){ lastTapTrusted = String(e.isTrusted); resume(); });
+  bClose.addEventListener('click', function(){ dbg('bar Close'); if (sess) endSession('Stopped'); if (openCardEl) closeCard(); setBar('Ready', 'idle'); });
+  bDbg.addEventListener('click', function(){ var d = $('dbg'), open = d.hidden; d.hidden = !open; this.setAttribute('aria-pressed', String(open)); status(); });
+
+  // ================= Cards: enlarge + per-card Read =================
+  function openCard(c){ lastCard = c; var cl = c.cloneNode(true);
+    var kill = cl.querySelectorAll('.enl, .readc'), j; for (j = 0; j < kill.length; j++) kill[j].parentNode.removeChild(kill[j]);
+    var ids = cl.querySelectorAll('[id]'); for (j = 0; j < ids.length; j++) ids[j].removeAttribute('id');
+    cl.classList.remove('speaking');
+    cl.addEventListener('click', function(e){ if (!e.target.closest('a')) e.stopPropagation(); });
+    ovbox.innerHTML = ''; ovbox.appendChild(cl); openCardEl = cl; ov.className = 'overlay show'; ov.scrollTop = 0;
+    if (sess) endSession('Stopped'); syncButtons(); }
+  function closeCard(){ ov.className = 'overlay'; ovbox.innerHTML = ''; openCardEl = null; if (lastCard) { var f = lastCard.querySelector('.enl'); if (f) f.focus(); } syncButtons(); }
+  function wireCards(root){
+    var cards = root.querySelectorAll('.card'), i;
+    for (i = 0; i < cards.length; i++) (function(c){
+      c.addEventListener('click', function(e){ if (e.target.closest('button, a, .topics')) return; openCard(c); });
+      var eb = c.querySelector('.enl'); if (eb) eb.addEventListener('click', function(e){ e.stopPropagation(); openCard(c); });
+      var rb = c.querySelector('.readc'); if (rb) rb.addEventListener('click', function(e){ e.stopPropagation(); lastTapTrusted = String(e.isTrusted);
+        dbg('card Read (isTrusted=' + e.isTrusted + ')');
+        if (sess && sess.btn === rb) { endSession('Stopped. Tap Read to start again.'); return; }
+        start(cardSession([c], 'this answer', rb)); });
+      if (!canSpeak && rb) rb.style.display = 'none';
+    })(cards[i]);
+  }
+  ov.addEventListener('click', function(){ closeCard(); });
+  document.addEventListener('keydown', function(e){
+    var back = e.key === 'Escape' || e.key === 'GoBack' || e.keyCode === 27 || e.keyCode === 461 || e.keyCode === 10009;
+    if (back && openCardEl) { e.preventDefault(); closeCard(); }
+  });
+
+  // ================= Ask form, topics, mic =================
+  $('askForm').addEventListener('submit', function(e){ e.preventDefault(); $('q').blur(); doAsk($('q').value); });
+  $('bHome').addEventListener('click', showHome);
+  document.addEventListener('click', function(e){ var t = e.target.closest && e.target.closest('button.topic'); if (t && DATA) { dbg('topic tap: ' + t.getAttribute('data-topic') + ' text=' + t.textContent + ' trusted=' + e.isTrusted); showTopic(t.getAttribute('data-topic')); } });
+
+  var SR = window.SpeechRecognition || window.webkitSpeechRecognition;
+  if (SR) {
+    var mic = $('bMic'); mic.hidden = false;
+    mic.addEventListener('click', function(){
+      try { var rec = new SR(); rec.lang = 'en-US'; rec.interimResults = false; rec.maxAlternatives = 1;
+        mic.textContent = 'Listening\u2026';
+        rec.onresult = function(ev){ var t = ev.results[0][0].transcript; $('q').value = t; dbg('mic heard: ' + t); doAsk(t); };
+        rec.onerror = function(ev){ dbg('mic error: ' + ev.error, 'w'); setBar('Could not hear that. Please type your question.', 'err'); };
+        rec.onend = function(){ mic.innerHTML = '&#127908; Speak'; };
+        rec.start();
+      } catch (err) { dbg('mic threw: ' + err.message, 'e'); }
+    });
+  }
+
+  function status(){ var el = $('dbgStatus'); if (!el) return;
+    el.textContent = 'data: ' + DATA_HOW + ' | entries: ' + (DATA ? DATA.entries.length : 0) + ' | speechSynthesis: ' + (synth ? 'yes' : 'NO') + ' | voices: ' + (synth ? synth.getVoices().length : 0) +
+      ' | unlocked: ' + (unlocked ? 'YES' : 'not yet') + ' | last tap trusted: ' + lastTapTrusted + ' | speaking: ' + (synth && synth.speaking) +
+      '\nsession: ' + (sess ? sess.label + ' ' + sess.state + ' part ' + sess.idx : 'none') + ' | last event: ' + lastEvent + ' | last error: ' + lastError + ' | card open: ' + !!openCardEl; }
+  setInterval(status, 1000);
+  $('dbgTest').addEventListener('click', function(e){ lastTapTrusted = String(e.isTrusted); if (!synth) return; synth.getVoices(); if (synth.paused) synth.resume();
+    var t = new SpeechSynthesisUtterance('Speech test. If you can hear this, speech works.'); t.lang = 'en-US'; KEEP.push(t);
+    t.onstart = function(){ unlocked = true; dbg('test onstart'); }; t.onerror = function(ev){ lastError = ev.error; dbg('test onerror: ' + ev.error, 'e'); };
+    try { synth.speak(t); dbg('test speak() called'); } catch (err) { dbg('test threw: ' + err.message, 'e'); } });
+  $('dbgClear').addEventListener('click', function(){ $('dbgLog').innerHTML = ''; });
+  document.addEventListener('visibilitychange', function(){ if (document.hidden && sess && sess.state === 'playing') pause(); });
+
+  // ================= Start =================
+  loadData().then(function(){
+    $('topics').innerHTML = topicButtonsHtml();
+    $('dataState').textContent = 'Public information from vshores.org, as of ' + asOfLabel() + '.';
+    var today = etDate(new Date()), snapDay = DATA.snapshot_date || etDate(new Date(DATA.generated_at));
+    var ev = DATA.entries.filter(function(e){ return e.id === 'today-events'; })[0];
+    var why = [];
+    if (snapDay < today) why.push('It was saved on ' + asOfLabel() + '.');
+    if (ev && ev.for_date && ev.for_date !== today && snapDay >= today) why.push('The events list is for ' + ev.for_date + '.');
+    if (DATA.stale) why.push('The last refresh did not succeed.');
+    if (why.length) { $('staleWhy').textContent = why.join(' '); $('stale').hidden = false; }
+    dbg('snapshot day ' + snapDay + ', today ' + today + ', stale note: ' + (why.length ? 'shown' : 'hidden'));
+    setBar(canSpeak ? 'Ready. Ask a question or choose a topic.' : 'Read aloud is not supported in this browser.', canSpeak ? 'idle' : 'err');
+    syncButtons();
+  }).catch(function(err){
+    dbg('data load failed: ' + err.message, 'e');
+    $('dataState').textContent = 'The public information snapshot could not be loaded. Open this page from a web link or a local web server.';
+    setBar('Snapshot not loaded', 'err');
+  });
+})();
+</script>
+</body>
+</html>
