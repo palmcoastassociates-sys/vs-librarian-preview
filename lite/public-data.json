@@ -1,8 +1,8 @@
 {
   "schema": "vs-lite-public-snapshot/1",
   "title": "Valencia Shores Virtual Librarian Lite - public information snapshot",
-  "generated_at": "2026-12-24T14:16:19-05:00",
-  "generated_at_label": "Thursday, December 24, 2026, 2:16 PM ET",
+  "generated_at": "2026-12-24T14:57:12-05:00",
+  "generated_at_label": "Thursday, December 24, 2026, 2:57 PM ET",
   "snapshot_date": "2026-12-24",
   "timezone": "America/New_York",
   "source_site": "https://www.vshores.org/",
@@ -1987,6 +1987,25 @@
       "source_url": "https://www.vshores.org/home/",
       "source_name": "vshores.org - Home",
       "captured_at": "2026-12-24T14:09:19-05:00"
+    },
+    {
+      "id": "public-hoa-rules",
+      "topic": "office",
+      "title": "2026 Updated Rules, Regulations and Community Standards",
+      "text": "The public home page lists a link named \"2026 Updated Rules, Regulations and Community Standards\".\nThat link currently goes to a missing file. The website returns a 404 Resource not found page, not the rules.\nCommunity Documents redirects to the member login.\nDocuments Posted Pursuant to Statute redirects to the member login.\nThis is a report of what the public website shows. The website itself was not changed.",
+      "keywords": [
+        "rules",
+        "regulations",
+        "community",
+        "standards",
+        "hoa",
+        "documents",
+        "404",
+        "missing"
+      ],
+      "source_url": "https://www.vshores.org/home/",
+      "source_name": "vshores.org - Home",
+      "captured_at": "2026-12-24T14:57:12-05:00"
     }
   ]
 }
