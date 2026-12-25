@@ -75,6 +75,7 @@
   .chip { background: #000; border: 2px solid #4fc3f7; border-radius: 999px; padding: .15em .7em; font-weight: 800; }
   .src { margin-top: 1.4vh; padding-top: 1vh; border-top: 2px solid #333; font-size: .85em; font-weight: 800; color: #e0e0e0; }
   .src a { color: #9ad8ff; font-weight: 900; }
+  .ln a.ext { color: #ffd400; font-weight: 900; text-decoration: underline; text-underline-offset: .12em; padding: .12em 0; }
   .src .asof { color: #9ad8ff; margin: .3em 0 0; font-size: 1em; }
   .nomatch .topics { margin-top: 1.4vh; }
 
@@ -215,7 +216,30 @@ window.onerror = function(m, src, ln, col){ dbg('JS ERROR: ' + m + ' (line ' + l
 
   // ================= Rendering helpers =================
   function esc(s){ return String(s == null ? '' : s).replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;').replace(/"/g, '&quot;'); }
-  function linkPhones(s){ return esc(s).replace(/(\(?\b\d{3}\)?[-. ]\d{3}[-. ]\d{4}\b)/g, function(m){ return '<a class="tel" href="tel:' + m.replace(/\D/g, '') + '">' + m + '</a>'; }); }
+  function linkUrls(escaped){
+    return escaped.replace(/(^|[^\w@./-])((?:https?:\/\/|www\.)[^\s]+)/gi, function(all, pre, raw){
+      var url = raw, trail = '';
+      while (url.length) {
+        var last = url.charAt(url.length - 1);
+        if ('.,;:!?'.indexOf(last) >= 0) { trail = last + trail; url = url.slice(0, -1); continue; }
+        if (last === ')' && (url.match(/\)/g) || []).length > (url.match(/\(/g) || []).length) { trail = last + trail; url = url.slice(0, -1); continue; }
+        if (last === ']' && (url.match(/\]/g) || []).length > (url.match(/\[/g) || []).length) { trail = last + trail; url = url.slice(0, -1); continue; }
+        break;
+      }
+      if (!url || /&quot;|&lt;|&gt;/.test(url)) return all;
+      var decoded = url.replace(/&amp;/g, '&');
+      var href = /^https?:\/\//i.test(decoded) ? decoded : (/^www\./i.test(decoded) ? 'https://' + decoded : '');
+      if (!/^https?:\/\//i.test(href)) return all;
+      return pre + '<a class="ext" href="' + esc(href) + '" target="_blank" rel="noopener">' + url + '</a>' + trail;
+    });
+  }
+  function linkPhones(s){
+    var linked = linkUrls(esc(s));
+    return linked.split(/(<a\b[^>]*>[\s\S]*?<\/a>)/g).map(function(part, i){
+      if (i % 2 === 1) return part;
+      return part.replace(/(\(?\b\d{3}\)?[-. ]\d{3}[-. ]\d{4}\b)/g, function(m){ return '<a class="tel" href="tel:' + m.replace(/\D/g, '') + '">' + m + '</a>'; });
+    }).join('');
+  }
   function topicLabel(id){ var t = (DATA.topics || []).filter(function(x){ return x.id === id; })[0]; return t ? t.label : id; }
 
   function bodyHtml(e){
