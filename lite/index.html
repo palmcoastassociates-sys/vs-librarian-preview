@@ -79,6 +79,14 @@
   .src .asof { color: #9ad8ff; margin: .3em 0 0; font-size: 1em; }
   .nomatch .topics { margin-top: 1.4vh; }
 
+  /* Clarifying question */
+  .card.clarify { border-left-color: #ffd400; cursor: default; }
+  .clarify-q { font-weight: 900; font-size: 1.2em; line-height: 1.25; color: #ffd400; margin: .4em 0 .8em; }
+  .clarify-opts { display: grid; gap: 14px; margin-top: 1vh; }
+  button.clarify-opt { font: inherit; font-weight: 900; font-size: 1.05em; line-height: 1.25; text-align: left; background: #1b1464; color: #fff; border: 4px solid #ffd400; border-radius: 16px; min-height: 84px; padding: 14px 20px; cursor: pointer; }
+  button.clarify-opt:active, button.clarify-opt:focus { background: #ffd400; color: #000; }
+  .clarify-help { margin-top: 1.2vh; font-weight: 700; }
+
   footer { padding: 2vh 4vw 3vh; font-size: clamp(14px, 1.3vw, 24px); color: #bbb; border-top: 2px solid #333; margin-top: 3vh; }
 
   @media (orientation: portrait) {
@@ -145,7 +153,7 @@
   <section class="intro" id="intro" aria-labelledby="introTitle">
     <p class="big" id="introTitle">Welcome to the Virtual Librarian Lite.</p>
     <p>This is an <u>unofficial</u> helper for finding public information from the vshores.org website. It is <u>not</u> the HOA&rsquo;s official site.</p>
-    <p>Type a question, a topic, or a keyword, or tap a topic button. When you have typed it in, enter it with the green Ask button. Or speak it, and Speak will put your question in the box. Answers come from a saved copy of the public vshores.org pages, and each answer shows its source and when it was saved.</p>
+    <p>Type a question, a topic, or a keyword. When you have typed it in, enter it with the green Ask button. Or speak it, and Speak will put your question in the box. Answers come from a saved copy of the public vshores.org pages, and each answer shows its source and when it was saved.</p>
     <p>Tap <b>Read answer</b> to hear an answer read aloud.</p>
   </section>
 
@@ -157,8 +165,9 @@
     <button type="button" id="bHome" aria-label="Start over and clear">&#8962; Start / Clear</button>
   </form>
 
-  <div class="topics-h" id="topicsH">Or choose a topic</div>
-  <div class="topics" id="topics" aria-label="Topics"></div>
+  <!-- Topic buttons hidden in this draft (Dec 25, 2026). Topic data is kept in public-data.json. -->
+  <div class="topics-h" id="topicsH" hidden>Or choose a topic</div>
+  <div class="topics" id="topics" aria-label="Topics" hidden></div>
 
   <section id="resultsSec" hidden aria-live="polite">
     <div class="res-h"><h2 id="resTitle">Answer</h2></div>
@@ -370,6 +379,64 @@ window.onerror = function(m, src, ln, col){ dbg('JS ERROR: ' + m + ' (line ' + l
     return qt.length <= 2 && h.some(function(w){ return qt.indexOf(w) >= 0; }) && qt.every(function(w){ return h.indexOf(w) >= 0 || ['hour','condition','social','event','events','class'].indexOf(w) >= 0; });
   }
 
+  // ================= Clarifying questions =================
+  // When a keyword could reasonably mean more than one thing, or the best match is only a
+  // passing mention inside another card, ask the user to confirm instead of guessing.
+  function entryById(id){ return DATA.entries.filter(function(e){ return e.id === id; })[0]; }
+  function strongHit(e, w){ return tokens(e.title).indexOf(w) >= 0 || tokens((e.keywords || []).join(' ')).indexOf(w) >= 0; }
+  var CLARIFY = [
+    { words: ['landscape', 'landscaping', 'landscaper'],
+      question: 'Did you mean landscaping rules, the landscape contractors\u2019 phone numbers, or trash and landscape cuttings?',
+      options: [
+        { label: 'Landscaping rules: architectural changes and ARC approval', ids: ['rules-arc'] },
+        { label: 'Landscape contractors\u2019 phone numbers', ids: ['phones-landscapers'] },
+        { label: 'Trash and landscape cuttings', ids: ['rules-trash'] }
+      ],
+      // Extra words that settle which meaning is intended.
+      settle: [
+        { words: ['phone', 'contractor', 'contractors', 'call', 'number'], ids: ['phones-landscapers'] },
+        { words: ['trash', 'garbage', 'recycling', 'recycle', 'cutting', 'cuttings', 'container', 'containers'], ids: ['rules-trash'] },
+        { words: ['arc', 'architectural', 'approval', 'rule', 'rules', 'change', 'changes'], ids: ['rules-arc'] }
+      ] }
+  ];
+  function clarifyFor(query, res){
+    var qt = tokens(query), i, j, c;
+    for (i = 0; i < CLARIFY.length; i++) {
+      c = CLARIFY[i];
+      if (!qt.some(function(w){ return c.words.indexOf(w) >= 0; })) continue;
+      var settled = [];
+      for (j = 0; j < c.settle.length; j++) if (c.settle[j].words.some(function(w){ return qt.indexOf(w) >= 0; })) settled.push(c.settle[j]);
+      if (settled.length === 1) return { direct: settled[0].ids.map(entryById).filter(Boolean) };
+      return { question: c.question, options: c.options, query: query };
+    }
+    // Near miss: one subject word that no card has in its title or keywords, found only inside card text.
+    var subj = qt.filter(function(w){ return GENERIC.indexOf(w) < 0 && w !== 'today'; });
+    if (subj.length === 1 && res.length && !DATA.entries.some(function(e){ return strongHit(e, subj[0]); })) {
+      var opts = res.slice(0, 4).map(function(e){ return { label: e.title, ids: [e.id] }; });
+      return { question: 'I only found \u201c' + query.trim() + '\u201d mentioned inside ' + (opts.length > 1 ? 'these answers' : 'this answer') + '. Is this what you meant?', options: opts, query: query, near: true };
+    }
+    return null;
+  }
+  function showClarify(cl){
+    var sec = $('resultsSec'), box = $('results');
+    $('resTitle').textContent = 'Please confirm: ' + cl.query;
+    var h = '<article class="card clarify" data-title="Please confirm"><div class="chead"><span class="badge b-yel">PLEASE CONFIRM</span><span>' +
+      '<button class="readc" type="button" aria-label="Read this question aloud">&#128264; Read</button></span></div>' +
+      '<div class="clarify-q unit">' + esc(cl.question) + '</div><div class="clarify-opts">' +
+      cl.options.map(function(o, i){ return '<button type="button" class="clarify-opt unit" data-ids="' + esc(o.ids.join(',')) + '" data-label="' + esc(o.label) + '">' + (i + 1) + '. ' + esc(o.label) + '</button>'; }).join('') +
+      '</div><div class="ln clarify-help unit">Tap the one you mean, or type a more specific question.</div></article>';
+    box.innerHTML = h;
+    box.className = 'results';
+    sec.hidden = false;
+    $('intro').hidden = true;
+    lastAnswerCards = Array.prototype.slice.call(box.querySelectorAll('.card'));
+    wireCards(box);
+    if (sess) endSession('Stopped');
+    setBar(canSpeak ? 'Please choose an option. Tap Read answer to hear the question.' : 'Please choose an option.', canSpeak ? 'idle' : 'err');
+    try { sec.scrollIntoView({ block: 'start', behavior: 'smooth' }); } catch (e) {}
+    dbg('clarify: ' + cl.query + ' (' + cl.options.length + ' options)');
+  }
+
   // ================= Views =================
   function setTopicsOn(id){ var b = document.querySelectorAll('#topics .topic'), i; for (i = 0; i < b.length; i++) b[i].classList.toggle('on', b[i].getAttribute('data-topic') === id); }
   function showResults(title, entries, opts){
@@ -382,8 +449,7 @@ window.onerror = function(m, src, ln, col){ dbg('JS ERROR: ' + m + ' (line ' + l
     box.className = 'results' + (entries.length > 1 ? ' multi' : '');
     if (opts.nomatch) {
       box.innerHTML = '<article class="card warn nomatch" data-title="No match"><div class="title unit">Sorry, I could not find that.</div>' +
-        '<div class="ln unit">No public information in this snapshot matched &ldquo;' + esc(opts.query) + '&rdquo;. Try different words, or choose a topic:</div>' +
-        '<div class="topics">' + topicButtonsHtml() + '</div>' +
+        '<div class="ln unit">No public information in this snapshot matched &ldquo;' + esc(opts.query) + '&rdquo;. Try different words.</div>' +
         '<div class="src unit">Source: <a href="https://www.vshores.org/" target="_blank" rel="noopener">vshores.org</a><div class="asof">As of ' + esc(asOfLabel()) + '</div></div></article>';
       box.className = 'results';
     }
@@ -414,7 +480,10 @@ window.onerror = function(m, src, ln, col){ dbg('JS ERROR: ' + m + ' (line ' + l
     if (!DATA) { showResults('Not loaded', []); return; }
     setTopicsOn(null);
     var res = search(query);
-    if (!res.length) showResults('No match for your question', [], { nomatch: true, query: query });
+    var cl = clarifyFor(query, res);
+    if (cl && cl.direct) showResults('Answer: ' + query, cl.direct);
+    else if (cl) showClarify(cl);
+    else if (!res.length) showResults('No match for your question', [], { nomatch: true, query: query });
     else showResults('Answer: ' + query, res);
   }
 
@@ -500,7 +569,7 @@ window.onerror = function(m, src, ln, col){ dbg('JS ERROR: ' + m + ' (line ' + l
         s.chunks.push(txt); s.cards.push(u.classList.contains('title') ? cards[i] : u);
       }
     }
-    if (!s.chunks.length) { s.chunks.push('There is no answer to read yet. Choose a topic or ask a question.'); s.cards.push(null); }
+    if (!s.chunks.length) { s.chunks.push('There is no answer to read yet. Ask a question.'); s.cards.push(null); }
     return s;
   }
   function introSession(){
@@ -551,6 +620,13 @@ window.onerror = function(m, src, ln, col){ dbg('JS ERROR: ' + m + ' (line ' + l
   // ================= Ask form, topics, mic =================
   $('askForm').addEventListener('submit', function(e){ e.preventDefault(); $('q').blur(); doAsk($('q').value); });
   $('bHome').addEventListener('click', showHome);
+  document.addEventListener('click', function(e){
+    var b = e.target.closest && e.target.closest('button.clarify-opt');
+    if (!b || !DATA) return;
+    var ids = b.getAttribute('data-ids').split(','), list = ids.map(entryById).filter(Boolean);
+    dbg('clarify option tap: ' + b.getAttribute('data-label') + ' trusted=' + e.isTrusted);
+    if (list.length) showResults('Answer: ' + b.getAttribute('data-label'), list);
+  });
   document.addEventListener('click', function(e){ var t = e.target.closest && e.target.closest('button.topic'); if (t && DATA) { dbg('topic tap: ' + t.getAttribute('data-topic') + ' text=' + t.textContent + ' trusted=' + e.isTrusted); showTopic(t.getAttribute('data-topic')); } });
 
   var SR = window.SpeechRecognition || window.webkitSpeechRecognition;
@@ -591,7 +667,7 @@ window.onerror = function(m, src, ln, col){ dbg('JS ERROR: ' + m + ' (line ' + l
     if (DATA.stale) why.push('The last refresh did not succeed.');
     if (why.length) { $('staleWhy').textContent = why.join(' '); $('stale').hidden = false; }
     dbg('snapshot day ' + snapDay + ', today ' + today + ', stale note: ' + (why.length ? 'shown' : 'hidden'));
-    setBar(canSpeak ? 'Ready. Ask a question or choose a topic.' : 'Read aloud is not supported in this browser.', canSpeak ? 'idle' : 'err');
+    setBar(canSpeak ? 'Ready. Ask a question.' : 'Read aloud is not supported in this browser.', canSpeak ? 'idle' : 'err');
     syncButtons();
   }).catch(function(err){
     dbg('data load failed: ' + err.message, 'e');
