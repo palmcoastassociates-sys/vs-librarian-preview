@@ -1,8 +1,8 @@
 {
   "schema": "vs-lite-public-snapshot/1",
   "title": "Valencia Shores Virtual Librarian Lite - public information snapshot",
-  "generated_at": "2026-12-24T14:57:12-05:00",
-  "generated_at_label": "Thursday, December 24, 2026, 2:57 PM ET",
+  "generated_at": "2026-12-24T20:01:15-05:00",
+  "generated_at_label": "Thursday, December 24, 2026, 8:01 PM ET",
   "snapshot_date": "2026-12-24",
   "timezone": "America/New_York",
   "source_site": "https://www.vshores.org/",
@@ -1992,7 +1992,7 @@
       "id": "public-hoa-rules",
       "topic": "office",
       "title": "2026 Updated Rules, Regulations and Community Standards",
-      "text": "The public home page lists a link named \"2026 Updated Rules, Regulations and Community Standards\".\nThat link currently goes to a missing file. The website returns a 404 Resource not found page, not the rules.\nCommunity Documents redirects to the member login.\nDocuments Posted Pursuant to Statute redirects to the member login.\nThis is a report of what the public website shows. The website itself was not changed.",
+      "text": "The public home page lists a link named \"2026 Updated Rules, Regulations and Community Standards\".\nThat link currently goes to a missing file. The website returns a 404 Resource not found page, not the rules.\nCommunity Documents redirects to the member login.\nDocuments Posted Pursuant to Statute redirects to the member login.\nThis is a report of what the public website shows. The website itself was not changed.\nThe Declaration of Covenants and any recorded amendments are public records available from the Palm Beach County Clerk of the Circuit Court & Comptroller (Official Records search). Uncertified copies can be viewed, saved, and printed there for free.\nA current Rules, Regulations and Community Standards PDF can be downloaded without a member login. It is the final updated version dated 5/14/26, revised 06.29.26:\nhttps://www.vshores.org/editor_upload/File/Rules%20and%20Regs%20FINAL%205_14_26%20Update.pdf\nThis page does not include a copy of the Declaration or the Rules and Regulations.",
       "keywords": [
         "rules",
         "regulations",
@@ -2001,11 +2001,17 @@
         "hoa",
         "documents",
         "404",
-        "missing"
+        "missing",
+        "declaration",
+        "covenants",
+        "clerk",
+        "amendment",
+        "amendments",
+        "pdf"
       ],
       "source_url": "https://www.vshores.org/home/",
       "source_name": "vshores.org - Home",
-      "captured_at": "2026-12-24T14:57:12-05:00"
+      "captured_at": "2026-12-24T20:01:15-05:00"
     }
   ]
 }
