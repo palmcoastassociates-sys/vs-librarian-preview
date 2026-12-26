@@ -10,7 +10,13 @@
   [hidden] { display: none !important; }
   html, body { margin: 0; background: #000; color: #fff; font-family: "Segoe UI", Roboto, Arial, sans-serif; }
   :root { --barh: 76px; --fs: clamp(18px, 1.7vw, 40px); }
-  header { background: #1b1464; padding: 2vh 4vw; display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: 1vh; border-bottom: 6px solid #ffd400; }
+  /* Frozen top banner (draft, Dec 26, 2026): stays at the top while answers scroll. Sticky keeps its own space, so nothing starts hidden under it. */
+  html { scroll-padding-top: calc(var(--headh, 110px) + 8px); scroll-padding-bottom: calc(var(--barh) + env(safe-area-inset-bottom, 0px) + 8px); }
+  header { position: sticky; top: 0; z-index: 30; background: #1b1464; padding: calc(1.2vh + env(safe-area-inset-top, 0px)) calc(3vw + env(safe-area-inset-right, 0px)) 1.2vh calc(3vw + env(safe-area-inset-left, 0px)); display: flex; justify-content: space-between; align-items: center; flex-wrap: nowrap; gap: 12px; border-bottom: 6px solid #ffd400; }
+  header .brand { min-width: 0; flex: 1 1 auto; }
+  header h1 { line-height: 1.05; }
+  header .sub { line-height: 1.15; margin-top: 2px; }
+  header #bHome { flex: 0 0 auto; font: inherit; font-weight: 900; border: 0; border-radius: 14px; background: #fff; color: #000; min-height: 60px; min-width: 60px; padding: 8px 18px; font-size: clamp(18px, 1.8vw, 36px); cursor: pointer; white-space: nowrap; }
   header h1 { margin: 0; font-size: clamp(24px, 3.2vw, 60px); }
   header .sub { font-size: clamp(16px, 1.7vw, 32px); color: #ffd400; font-weight: 700; }
   main { padding: 3vh 4vw 2vh; }
@@ -101,7 +107,8 @@
     form.ask button { flex: 1 1 40%; }
   }
   @media (orientation: landscape) {
-    header { padding: 1.2vh 3vw; }
+    header { padding: calc(0.8vh + env(safe-area-inset-top, 0px)) calc(2.5vw + env(safe-area-inset-right, 0px)) 0.8vh calc(2.5vw + env(safe-area-inset-left, 0px)); }
+    header #bHome { min-height: 52px; }
     header h1 { font-size: clamp(18px, 5vh, 60px); }
     header .sub { font-size: clamp(12px, 2.8vh, 32px); }
     main { padding: 1vh 2.5vw; }
@@ -112,6 +119,22 @@
   }
   @media (orientation: landscape) and (min-width: 1500px) { .results.multi { grid-template-columns: repeat(3, 1fr); } }
 
+  @media (max-width: 480px) {
+    header h1 { font-size: clamp(22px, 6.2vw, 30px); }
+    header .sub { font-size: clamp(14px, 3.6vw, 18px); }
+    header #bHome { font-size: clamp(17px, 4.4vw, 22px); padding: 8px 12px; min-height: 60px; }
+  }
+  /* Very narrow phones: give the title the full width so "Lite" does not drop onto its own line. */
+  @media (max-width: 380px) {
+    header { display: grid; grid-template-columns: minmax(0, 1fr) auto; grid-template-areas: "title title" "sub btn"; align-items: center; column-gap: 10px; row-gap: 4px; }
+    header .brand { display: contents; }
+    header h1 { grid-area: title; }
+    header .sub { grid-area: sub; }
+    header #bHome { grid-area: btn; }
+  }
+  @media (orientation: portrait) and (max-height: 700px) {
+    header { padding-top: calc(6px + env(safe-area-inset-top, 0px)); padding-bottom: 6px; }
+  }
   /* Enlarged card view: stops above the fixed bar */
   .overlay { position: fixed; top: 0; left: 0; right: 0; bottom: calc(var(--barh) + env(safe-area-inset-bottom, 0px)); z-index: 40; background: rgba(0,0,0,.94); display: none; align-items: flex-start; justify-content: center; padding: 7vh 4vw 3vh; overflow-y: auto; -webkit-overflow-scrolling: touch; }
   .overlay.show { display: flex; }
@@ -142,9 +165,12 @@
 </style>
 </head>
 <body>
-<header>
-  <h1>Virtual Librarian Lite</h1>
-  <div class="sub">Valencia Shores &middot; Public information helper</div>
+<header id="topbar">
+  <div class="brand">
+    <h1>Virtual Librarian Lite</h1>
+    <div class="sub">Valencia Shores &middot; Public information helper</div>
+  </div>
+  <button type="button" id="bHome" aria-label="Start over and clear">&#8962; Start / Clear</button>
 </header>
 <main>
   <div class="stale" id="stale" role="alert" hidden>&#9888; Snapshot may be out of date. <span id="staleWhy"></span></div>
@@ -162,7 +188,6 @@
     <input id="q" name="q" type="search" enterkeyhint="search" placeholder="For example: What time does the bistro open?">
     <button type="submit" id="bAsk">&#128269; Ask</button>
     <button type="button" id="bMic" hidden>&#127908; Speak</button>
-    <button type="button" id="bHome" aria-label="Start over and clear">&#8962; Start / Clear</button>
   </form>
 
   <!-- Topic buttons hidden in this draft (Dec 25, 2026). Topic data is kept in public-data.json. -->
@@ -473,6 +498,7 @@ window.onerror = function(m, src, ln, col){ dbg('JS ERROR: ' + m + ' (line ' + l
     if (openCardEl) closeCard();
     $('resultsSec').hidden = true; $('results').innerHTML = ''; $('intro').hidden = false; $('q').value = '';
     lastAnswerCards = []; setTopicsOn(null); setBar('Ready', 'idle'); window.scrollTo(0, 0);
+    try { $('bHome').focus({ preventScroll: true }); } catch (e) { $('bHome').focus(); }
   }
   function doAsk(query){
     query = (query || '').trim();
@@ -654,6 +680,11 @@ window.onerror = function(m, src, ln, col){ dbg('JS ERROR: ' + m + ' (line ' + l
     try { synth.speak(t); dbg('test speak() called'); } catch (err) { dbg('test threw: ' + err.message, 'e'); } });
   $('dbgClear').addEventListener('click', function(){ $('dbgLog').innerHTML = ''; });
   document.addEventListener('visibilitychange', function(){ if (document.hidden && sess && sess.state === 'playing') pause(); });
+
+  // ================= Frozen header height =================
+  function syncHeadH(){ var h = $('topbar'); if (h) document.documentElement.style.setProperty('--headh', Math.ceil(h.getBoundingClientRect().height) + 'px'); }
+  syncHeadH(); window.addEventListener('resize', syncHeadH); window.addEventListener('orientationchange', function(){ setTimeout(syncHeadH, 250); });
+  if (window.ResizeObserver) { try { new ResizeObserver(syncHeadH).observe($('topbar')); } catch (e) {} }
 
   // ================= Start =================
   loadData().then(function(){
