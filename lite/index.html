@@ -92,6 +92,12 @@
   button.clarify-opt { font: inherit; font-weight: 900; font-size: 1.05em; line-height: 1.25; text-align: left; background: #1b1464; color: #fff; border: 4px solid #ffd400; border-radius: 16px; min-height: 84px; padding: 14px 20px; cursor: pointer; }
   button.clarify-opt:active, button.clarify-opt:focus { background: #ffd400; color: #000; }
   .clarify-help { margin-top: 1.2vh; font-weight: 700; }
+  .clarify-opts.yesno { grid-template-columns: 1fr 1fr; }
+  button.clarify-opt.yn { text-align: center; font-size: 1.25em; min-height: 92px; }
+  button.clarify-opt.yn-yes { background: #ffd400; color: #000; border-color: #fff; }
+  button.clarify-opt.yn-no { background: #000; color: #fff; border-color: #fff; }
+  button.clarify-opt.yn-yes:active, button.clarify-opt.yn-yes:focus { background: #fff; color: #000; }
+  button.clarify-opt.yn-no:active, button.clarify-opt.yn-no:focus { background: #fff; color: #000; }
 
   footer { padding: 2vh 4vw 3vh; font-size: clamp(14px, 1.3vw, 24px); color: #bbb; border-top: 2px solid #333; margin-top: 3vh; }
 
@@ -153,6 +159,7 @@
   .bar button:disabled { opacity: .35; cursor: default; }
   .b-read { background: #ffd400; color: #000; } .b-pause { background: #ff2a2a; color: #fff; } .b-resume { background: #00e676; color: #000; }
   .b-close { background: #fff; color: #000; } .b-dbg { background: #333; color: #ccc; font-weight: 700 !important; }
+  #bDbg[hidden] { display: none !important; }
   .b-dbg[aria-pressed="true"] { background: #9effa0; color: #000; }
   @media (orientation: portrait) { .bar-stat { flex-basis: 100%; } .bar-btns { width: 100%; justify-content: space-between; } .bar button { flex: 1 1 auto; padding: 6px 6px; } }
   .dbg { position: fixed; left: 0; right: 0; bottom: calc(var(--barh) + env(safe-area-inset-bottom, 0px)); z-index: 90; max-height: 30vh; display: flex; flex-direction: column; background: #0a0a0a; border-top: 3px solid #9effa0; color: #9effa0; font: 13px/1.35 monospace; }
@@ -208,7 +215,7 @@
     <button type="button" id="bPause" class="b-pause" disabled>&#10074;&#10074; Pause</button>
     <button type="button" id="bResume" class="b-resume" disabled>&#9654; Resume</button>
     <button type="button" id="bClose" class="b-close">&#10005; Close</button>
-    <button type="button" id="bDbg" class="b-dbg" aria-pressed="false">Debug</button>
+    <button type="button" id="bDbg" class="b-dbg" aria-pressed="false" hidden>Debug</button>
   </div>
 </nav>
 <footer>Unofficial helper using public information from vshores.org only. No resident directory information is included.</footer>
@@ -330,7 +337,7 @@ window.onerror = function(m, src, ln, col){ dbg('JS ERROR: ' + m + ' (line ' + l
       '<div class="title ovtitle">' + esc(e.title) + '</div>' +
       bodyHtml(e) +
       '<div class="src unit">Source: <a href="' + esc(e.source_url) + '" target="_blank" rel="noopener">' + esc(e.source_name) + '</a>' +
-      '<div class="asof">As of ' + esc(asOfLabel()) + '</div></div>' +
+      '<div class="asof">As of ' + esc(e.captured_at_label || asOfLabel()) + '</div></div>' +
       '</article>';
   }
 
@@ -442,14 +449,85 @@ window.onerror = function(m, src, ln, col){ dbg('JS ERROR: ' + m + ' (line ' + l
     }
     return null;
   }
+  // ================= Near-miss clarification =================
+  // When a question finds nothing because one word is not in the snapshot, but another
+  // word in the question does match a card, and the missing word is close to a word that
+  // card uses (a related word, or a small spelling difference), ask Yes/No instead of
+  // only saying nothing was found. Example: "trash pickup" -> "Did you mean trash collection?"
+  var NEAR_WORDS = { pickup: ['collection', 'picking'], pickups: ['collection', 'picking'] };
+  function editDistance(a, b){
+    var m = a.length, n = b.length, d = [], i, j;
+    for (i = 0; i <= m; i++) { d[i] = [i]; }
+    for (j = 0; j <= n; j++) d[0][j] = j;
+    for (i = 1; i <= m; i++) for (j = 1; j <= n; j++) {
+      d[i][j] = Math.min(d[i-1][j] + 1, d[i][j-1] + 1, d[i-1][j-1] + (a.charAt(i-1) === b.charAt(j-1) ? 0 : 1));
+    }
+    return d[m][n];
+  }
+  function entryTokens(e){
+    return { T: tokens(e.title), K: tokens((e.keywords || []).join(' ')), X: tokens(e.text) };
+  }
+  function hasTok(tk, w){ return tk.T.indexOf(w) >= 0 || tk.K.indexOf(w) >= 0 || tk.X.indexOf(w) >= 0; }
+  function nearMissClarify(query){
+    if (!DATA) return null;
+    var raw = norm(query).replace(/\bpick up\b/g, 'pickup');
+    var qt = tokens(raw), vocab = {}, spell = {}, i, j, vi;
+    if (qt.length < 2) return null;
+    for (vi = 0; vi < DATA.entries.length; vi++) { var ve = DATA.entries[vi];
+      var vt = tokens(ve.title).concat(tokens((ve.keywords || []).join(' ')), tokens(ve.text));
+      vt.forEach(function(w){ vocab[w] = 1; });
+      tokens(ve.title).concat(tokens((ve.keywords || []).join(' '))).forEach(function(w){ spell[w] = 1; });
+    }
+    var subj = qt.filter(function(w){ return GENERIC.indexOf(w) < 0 && w !== 'today'; });
+    var known = [], missing = [];
+    for (i = 0; i < subj.length; i++) (vocab[subj[i]] ? known : missing).push(subj[i]);
+    if (!known.length || missing.length !== 1) return null;
+    var miss = missing[0];
+    // Cards that contain every word the snapshot does know.
+    var cards = DATA.entries.filter(function(e){ var tk = entryTokens(e); return known.every(function(w){ return hasTok(tk, w); }); });
+    if (!cards.length) return null;
+    var cands = [];
+    (NEAR_WORDS[miss] || []).forEach(function(w){ if (vocab[w] && cands.indexOf(w) < 0) cands.push(w); });
+    if (miss.length >= 5) {
+      var limit = miss.length >= 8 ? 2 : 1;
+      Object.keys(spell).forEach(function(w){
+        if (w.length >= 4 && w.charAt(0) === miss.charAt(0) && Math.abs(w.length - miss.length) <= limit && editDistance(w, miss) <= limit && cands.indexOf(w) < 0) cands.push(w);
+      });
+    }
+    if (!cands.length) return null;
+    var best = null;
+    for (i = 0; i < cands.length; i++) {
+      var term = cands[i];
+      var hits = cards.filter(function(e){ return hasTok(entryTokens(e), term); });
+      if (!hits.length) continue;
+      hits.sort(function(a, b){
+        function rank(e){ var tk = entryTokens(e); var r = 0;
+          if (tk.T.indexOf(term) >= 0) r += 5; else if (tk.K.indexOf(term) >= 0) r += 4;
+          known.forEach(function(w){ if (tk.T.indexOf(w) >= 0) r += 5; else if (tk.K.indexOf(w) >= 0) r += 4; else r += 1; });
+          return r; }
+        return rank(b) - rank(a);
+      });
+      var top = hits[0], tkTop = entryTokens(top);
+      var strong = known.some(function(w){ return tkTop.T.indexOf(w) >= 0 || tkTop.K.indexOf(w) >= 0; }) || tkTop.T.indexOf(term) >= 0 || tkTop.K.indexOf(term) >= 0;
+      if (!strong) continue;
+      var score = (tkTop.K.indexOf(term) >= 0 || tkTop.T.indexOf(term) >= 0) ? 2 : 1;
+      if (!best || score > best.score) best = { term: term, card: top, score: score };
+    }
+    if (!best) return null;
+    var phrase = known.concat([best.term]).join(' ');
+    return { yesno: true, query: query, phrase: phrase, ids: [best.card.id], label: best.card.title,
+      question: 'Did you mean ' + phrase + '?' };
+  }
+  var pendingYes = null;
+
   function showClarify(cl){
     var sec = $('resultsSec'), box = $('results');
     $('resTitle').textContent = 'Please confirm: ' + cl.query;
     var h = '<article class="card clarify" data-title="Please confirm"><div class="chead"><span class="badge b-yel">PLEASE CONFIRM</span><span>' +
       '<button class="readc" type="button" aria-label="Read this question aloud">&#128264; Read</button></span></div>' +
-      '<div class="clarify-q unit">' + esc(cl.question) + '</div><div class="clarify-opts">' +
-      cl.options.map(function(o, i){ return '<button type="button" class="clarify-opt unit" data-ids="' + esc(o.ids.join(',')) + '" data-label="' + esc(o.label) + '">' + (i + 1) + '. ' + esc(o.label) + '</button>'; }).join('') +
-      '</div><div class="ln clarify-help unit">Tap the one you mean, or type a more specific question.</div></article>';
+      '<div class="clarify-q unit">' + esc(cl.question) + '</div><div class="clarify-opts' + (cl.yesno ? ' yesno' : '') + '">' +
+      cl.options.map(function(o, i){ return '<button type="button" class="clarify-opt unit' + (o.yn ? ' yn yn-' + o.yn : '') + '" data-ids="' + esc(o.ids.join(',')) + '" data-label="' + esc(o.label) + '"' + (o.yn ? ' data-yn="' + o.yn + '"' : '') + '>' + (o.yn ? esc(o.label) : (i + 1) + '. ' + esc(o.label)) + '</button>'; }).join('') +
+      '</div><div class="ln clarify-help unit">' + (cl.yesno ? 'Tap Yes or No. If the question box still shows this question, Enter means Yes.' : 'Tap the one you mean, or type a more specific question.') + '</div></article>';
     box.innerHTML = h;
     box.className = 'results';
     sec.hidden = false;
@@ -494,6 +572,7 @@ window.onerror = function(m, src, ln, col){ dbg('JS ERROR: ' + m + ' (line ' + l
     showResults(topicLabel(id), list);
   }
   function showHome(){
+    pendingYes = null;
     if (sess) endSession('Stopped');
     if (openCardEl) closeCard();
     $('resultsSec').hidden = true; $('results').innerHTML = ''; $('intro').hidden = false; $('q').value = '';
@@ -505,11 +584,21 @@ window.onerror = function(m, src, ln, col){ dbg('JS ERROR: ' + m + ' (line ' + l
     if (!query) return;
     if (!DATA) { showResults('Not loaded', []); return; }
     setTopicsOn(null);
+    pendingYes = null;
     var res = search(query);
     var cl = clarifyFor(query, res);
     if (cl && cl.direct) showResults('Answer: ' + query, cl.direct);
     else if (cl) showClarify(cl);
-    else if (!res.length) showResults('No match for your question', [], { nomatch: true, query: query });
+    else if (!res.length) {
+      var nm = nearMissClarify(query);
+      if (nm) {
+        pendingYes = nm;
+        showClarify({ question: nm.question, query: query, yesno: true, options: [
+          { label: 'Yes', ids: nm.ids, yn: 'yes' },
+          { label: 'No', ids: [], yn: 'no' }
+        ] });
+      } else showResults('No match for your question', [], { nomatch: true, query: query });
+    }
     else showResults('Answer: ' + query, res);
   }
 
@@ -644,13 +733,55 @@ window.onerror = function(m, src, ln, col){ dbg('JS ERROR: ' + m + ' (line ' + l
   });
 
   // ================= Ask form, topics, mic =================
-  $('askForm').addEventListener('submit', function(e){ e.preventDefault(); $('q').blur(); doAsk($('q').value); });
+  function sameQuestion(a, b){ return norm(a) === norm(b); }
+  function confirmYes(){
+    if (!pendingYes) return false;
+    var yes = pendingYes; pendingYes = null;
+    var yesList = yes.ids.map(entryById).filter(Boolean);
+    dbg('near-miss confirmed Yes: ' + yes.phrase);
+    if (yesList.length) showResults('Answer: ' + yes.phrase, yesList);
+    return true;
+  }
+  $('askForm').addEventListener('submit', function(e){
+    e.preventDefault();
+    // Enter (or Ask) confirms Yes only while the Yes/No question is showing and the box still has that same question.
+    if (pendingYes && document.querySelector('#results .card.clarify') && sameQuestion($('q').value, pendingYes.query)) {
+      $('q').blur();
+      confirmYes();
+      return;
+    }
+    $('q').blur();
+    doAsk($('q').value);
+  });
+  document.addEventListener('keydown', function(e){
+    if (e.key !== 'Enter' && e.keyCode !== 13) return;
+    if (!pendingYes || !document.querySelector('#results .card.clarify')) return;
+    if (e.target && (e.target.id === 'q' || (e.target.closest && e.target.closest('form.ask')))) return; // form submit handles the box
+    if (e.target && e.target.closest && e.target.closest('button, a, input, textarea, select')) return;
+    if (!sameQuestion($('q').value, pendingYes.query)) return;
+    e.preventDefault();
+    confirmYes();
+  });
   $('bHome').addEventListener('click', showHome);
   document.addEventListener('click', function(e){
     var b = e.target.closest && e.target.closest('button.clarify-opt');
     if (!b || !DATA) return;
-    var ids = b.getAttribute('data-ids').split(','), list = ids.map(entryById).filter(Boolean);
+    var yn = b.getAttribute('data-yn');
     dbg('clarify option tap: ' + b.getAttribute('data-label') + ' trusted=' + e.isTrusted);
+    if (yn === 'no') {
+      var declined = pendingYes ? pendingYes.query : $('q').value;
+      pendingYes = null;
+      showResults('No match for your question', [], { nomatch: true, query: declined });
+      return;
+    }
+    if (yn === 'yes' && pendingYes) {
+      var yes = pendingYes; pendingYes = null;
+      var yesList = yes.ids.map(entryById).filter(Boolean);
+      if (yesList.length) showResults('Answer: ' + yes.phrase, yesList);
+      return;
+    }
+    pendingYes = null;
+    var ids = b.getAttribute('data-ids').split(','), list = ids.map(entryById).filter(Boolean);
     if (list.length) showResults('Answer: ' + b.getAttribute('data-label'), list);
   });
   document.addEventListener('click', function(e){ var t = e.target.closest && e.target.closest('button.topic'); if (t && DATA) { dbg('topic tap: ' + t.getAttribute('data-topic') + ' text=' + t.textContent + ' trusted=' + e.isTrusted); showTopic(t.getAttribute('data-topic')); } });

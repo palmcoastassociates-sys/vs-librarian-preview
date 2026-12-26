@@ -7,7 +7,7 @@
   "timezone": "America/New_York",
   "source_site": "https://www.vshores.org/",
   "note": "Unofficial snapshot of PUBLIC pages on vshores.org. Not the HOA's official site. Includes public pages reached by following links, and stops at the member login.",
-  "calendar_note": "Today's events are read from the public home page Upcoming Events list. /calendar/ is disallowed by robots.txt and is not fetched.",
+  "calendar_note": "Today's Events are read from the public vshores.org Calendar day views (pulled Saturday, December 26, 2026, 9:27 AM ET, at Nate's request). The Fitness Classes card still comes from the home page Upcoming Events list.",
   "stale": false,
   "topics": [
     {
@@ -226,6 +226,21 @@
       "page": "terms",
       "url": "https://www.vshores.org/terms/",
       "status": 200
+    },
+    {
+      "page": "calendar-day-2026-12-26",
+      "url": "https://www.vshores.org/calendar/?cat=&view=day&month=12&day=26&year=2026",
+      "status": 200
+    },
+    {
+      "page": "calendar-day-2026-12-27",
+      "url": "https://www.vshores.org/calendar/?cat=&view=day&month=12&day=27&year=2026",
+      "status": 200
+    },
+    {
+      "page": "calendar-day-2026-12-28",
+      "url": "https://www.vshores.org/calendar/?cat=&view=day&month=12&day=28&year=2026",
+      "status": 200
     }
   ],
   "warnings": [],
@@ -234,31 +249,48 @@
       "id": "today-events",
       "topic": "today",
       "title": "Today's Events - Saturday, December 26, 2026",
-      "text": "Events listed for Saturday, December 26, 2026:\n10 AM to 11 AM  Cardio Waves  (location code ATCPL)\n10 AM to 11:30 AM  Mind, Body, Yoga Club  (Aerobics Room)\n\nComing up next (Sunday, December 27, 2026): Family Week Day 2 - Outdoor Sports Field Day ; Fitness For All 9 AM to 10 AM; Aqua Tabata 10 AM to 11 AM; Canasta Club Ad Hoc Open Play - CDRM1 4 PM to 6 PM; Family Week Day 3 - Carnival Day ; Cardio Sculpt Interval (Intermediate) 8 AM to 9 AM\n\nThis list comes from the home page's Upcoming Events box, which shows the next several events. For the full calendar, open the vshores.org Calendar.",
+      "text": "Events listed for Saturday, December 26, 2026:\nAll Day  Family Week Day 1 - Creative Fun Day  ***AV REQUIRED for Bingo from 5:00 pm - 8:00 pm***\n8:30 AM to 9:30 AM  Mix It Up  (Aerobics Room)\n10 AM to 11 AM  Cardio Waves  (Athletic Club Pool)\n10 AM to 11:30 AM  Mind, Body, Yoga Club  (Aerobics Room)\n\nComing up (Sunday, December 27, 2026):\nAll Day  Family Week Day 2 - Outdoor Sports Field Day\n9 AM to 10 AM  Fitness For All  (Aerobics Room)\n10 AM to 11 AM  Aqua Tabata  (Athletic Club Pool)\n4 PM to 6 PM  Canasta Club Ad Hoc Open Play  (Card Room 1)\n\nComing up (Monday, December 28, 2026):\nAll Day  Family Week Day 3 - Carnival Day\n8 AM to 9 AM  Cardio Sculpt Interval (Intermediate)  (Aerobics Room)\n9:10 AM to 10:10 AM  Fitness Gold Workout  (Aerobics Room)\n10 AM to 11 AM  LET'S DANCE CLUB  (Aerobics Room)\n10:30 AM to 12 PM  Women's Current Events  (Card Room 4) - wall closed\n10:30 AM to 11:30 AM  Splash & Dash  (Aerobics Room)\n2 PM to 3 PM  Lakes Task Force  (Classroom)\n3 PM to 5 PM  Ping Pong  (Aerobics Room)\n\nThis list comes from the public vshores.org Calendar, which lists every published event for each day, including all-day events. Calendar pulled Saturday, December 26, 2026, 9:27 AM ET.",
       "keywords": [
         "activities",
+        "bingo",
         "body",
         "calendar",
         "cardio",
         "classes",
         "club",
+        "creative",
         "event",
         "events",
+        "family",
+        "fun",
         "happening",
         "mind",
+        "mix",
         "schedule",
         "today",
         "waves",
         "yoga"
       ],
-      "source_url": "https://www.vshores.org/home/",
-      "source_name": "vshores.org - Home",
-      "captured_at": "2026-12-26T08:56:40-05:00",
+      "source_url": "https://www.vshores.org/calendar/?cat=&view=day&month=12&day=26&year=2026",
+      "source_name": "vshores.org - Calendar",
+      "captured_at": "2026-12-26T09:27:14-05:00",
       "items": [
+        {
+          "time": "All Day",
+          "name": "Family Week Day 1 - Creative Fun Day",
+          "room": "",
+          "note": "***AV REQUIRED for Bingo from 5:00 pm - 8:00 pm***"
+        },
+        {
+          "time": "8:30 AM to 9:30 AM",
+          "name": "Mix It Up",
+          "room": "Aerobics Room",
+          "note": ""
+        },
         {
           "time": "10 AM to 11 AM",
           "name": "Cardio Waves",
-          "room": "location code ATCPL",
+          "room": "Athletic Club Pool",
           "note": ""
         },
         {
@@ -268,7 +300,8 @@
           "note": ""
         }
       ],
-      "for_date": "2026-12-26"
+      "for_date": "2026-12-26",
+      "captured_at_label": "Saturday, December 26, 2026, 9:27 AM ET"
     },
     {
       "id": "phones-valencia-shores",
