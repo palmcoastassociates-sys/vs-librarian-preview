@@ -1,9 +1,9 @@
 {
   "schema": "vs-lite-public-snapshot/1",
   "title": "Valencia Shores Virtual Librarian Lite - public information snapshot",
-  "generated_at": "2026-12-25T09:19:29-05:00",
-  "generated_at_label": "Friday, December 25, 2026, 9:19 AM ET",
-  "snapshot_date": "2026-12-25",
+  "generated_at": "2026-12-26T08:56:40-05:00",
+  "generated_at_label": "Saturday, December 26, 2026, 8:56 AM ET",
+  "snapshot_date": "2026-12-26",
   "timezone": "America/New_York",
   "source_site": "https://www.vshores.org/",
   "note": "Unofficial snapshot of PUBLIC pages on vshores.org. Not the HOA's official site. Includes public pages reached by following links, and stops at the member login.",
@@ -233,56 +233,42 @@
     {
       "id": "today-events",
       "topic": "today",
-      "title": "Today's Events - Friday, December 25, 2026",
-      "text": "Events listed for Friday, December 25, 2026:\n10 AM to 11 AM  Let's Dance Club  (Aerobics Room)\n10:30 AM to 11:30 AM  Water Works  (location code ATCPL)\n1 PM to 1:50 PM  Stretch & Balance  (Aerobics Room)\n3 PM to 5 PM  Ping Pong  (Aerobics Room)\n\nComing up next (Saturday, December 26, 2026): Family Week Day 1 - Creative Fun Day ; Mix It Up 8:30 AM to 9:30 AM; Cardio Waves 10 AM to 11 AM; Mind, Body, Yoga Club 10 AM to 11:30 AM; Family Week Day 2 - Outdoor Sports Field Day ; Fitness For All 9 AM to 10 AM\n\nThis list comes from the home page's Upcoming Events box, which shows the next several events. For the full calendar, open the vshores.org Calendar.",
+      "title": "Today's Events - Saturday, December 26, 2026",
+      "text": "Events listed for Saturday, December 26, 2026:\n10 AM to 11 AM  Cardio Waves  (location code ATCPL)\n10 AM to 11:30 AM  Mind, Body, Yoga Club  (Aerobics Room)\n\nComing up next (Sunday, December 27, 2026): Family Week Day 2 - Outdoor Sports Field Day ; Fitness For All 9 AM to 10 AM; Aqua Tabata 10 AM to 11 AM; Canasta Club Ad Hoc Open Play - CDRM1 4 PM to 6 PM; Family Week Day 3 - Carnival Day ; Cardio Sculpt Interval (Intermediate) 8 AM to 9 AM\n\nThis list comes from the home page's Upcoming Events box, which shows the next several events. For the full calendar, open the vshores.org Calendar.",
       "keywords": [
         "activities",
-        "balance",
+        "body",
         "calendar",
+        "cardio",
         "classes",
         "club",
-        "dance",
         "event",
         "events",
         "happening",
-        "ping",
-        "pong",
+        "mind",
         "schedule",
-        "stretch",
         "today",
-        "water",
-        "works"
+        "waves",
+        "yoga"
       ],
       "source_url": "https://www.vshores.org/home/",
       "source_name": "vshores.org - Home",
-      "captured_at": "2026-12-25T09:19:29-05:00",
+      "captured_at": "2026-12-26T08:56:40-05:00",
       "items": [
         {
           "time": "10 AM to 11 AM",
-          "name": "Let's Dance Club",
-          "room": "Aerobics Room",
-          "note": ""
-        },
-        {
-          "time": "10:30 AM to 11:30 AM",
-          "name": "Water Works",
+          "name": "Cardio Waves",
           "room": "location code ATCPL",
           "note": ""
         },
         {
-          "time": "1 PM to 1:50 PM",
-          "name": "Stretch & Balance",
-          "room": "Aerobics Room",
-          "note": ""
-        },
-        {
-          "time": "3 PM to 5 PM",
-          "name": "Ping Pong",
+          "time": "10 AM to 11:30 AM",
+          "name": "Mind, Body, Yoga Club",
           "room": "Aerobics Room",
           "note": ""
         }
       ],
-      "for_date": "2026-12-25"
+      "for_date": "2026-12-26"
     },
     {
       "id": "phones-valencia-shores",
@@ -324,7 +310,7 @@
       ],
       "source_url": "https://www.vshores.org/important-numbers/",
       "source_name": "vshores.org - Important Numbers",
-      "captured_at": "2026-12-25T09:19:29-05:00",
+      "captured_at": "2026-12-26T08:56:40-05:00",
       "items": [
         {
           "label": "FirstService Residential - After Hours",
@@ -415,7 +401,7 @@
       ],
       "source_url": "https://www.vshores.org/important-numbers/",
       "source_name": "vshores.org - Important Numbers",
-      "captured_at": "2026-12-25T09:19:29-05:00",
+      "captured_at": "2026-12-26T08:56:40-05:00",
       "items": [
         {
           "label": "Guard House 441",
@@ -458,7 +444,7 @@
       ],
       "source_url": "https://www.vshores.org/important-numbers/",
       "source_name": "vshores.org - Important Numbers",
-      "captured_at": "2026-12-25T09:19:29-05:00",
+      "captured_at": "2026-12-26T08:56:40-05:00",
       "items": [
         {
           "label": "Down to Earth Landscaping Office",
@@ -486,7 +472,7 @@
       ],
       "source_url": "https://www.vshores.org/important-numbers/",
       "source_name": "vshores.org - Important Numbers",
-      "captured_at": "2026-12-25T09:19:29-05:00",
+      "captured_at": "2026-12-26T08:56:40-05:00",
       "items": [
         {
           "label": "Hotwire",
@@ -517,7 +503,7 @@
       ],
       "source_url": "https://www.vshores.org/important-numbers/",
       "source_name": "vshores.org - Important Numbers",
-      "captured_at": "2026-12-25T09:19:29-05:00",
+      "captured_at": "2026-12-26T08:56:40-05:00",
       "items": [
         {
           "label": "FPL",
@@ -571,7 +557,7 @@
       ],
       "source_url": "https://www.vshores.org/important-numbers/",
       "source_name": "vshores.org - Important Numbers",
-      "captured_at": "2026-12-25T09:19:29-05:00",
+      "captured_at": "2026-12-26T08:56:40-05:00",
       "items": [
         {
           "label": "Palm Beach County Animal Control",
@@ -648,7 +634,7 @@
       ],
       "source_url": "https://www.vshores.org/important-numbers/",
       "source_name": "vshores.org - Important Numbers",
-      "captured_at": "2026-12-25T09:19:29-05:00",
+      "captured_at": "2026-12-26T08:56:40-05:00",
       "items": [
         {
           "label": "American Red Cross",
@@ -680,7 +666,7 @@
       ],
       "source_url": "https://www.vshores.org/important-numbers/",
       "source_name": "vshores.org - Important Numbers",
-      "captured_at": "2026-12-25T09:19:29-05:00",
+      "captured_at": "2026-12-26T08:56:40-05:00",
       "items": [
         {
           "label": "FirstService Residential - After Hours",
@@ -842,7 +828,7 @@
       ],
       "source_url": "https://www.vshores.org/emergency/",
       "source_name": "vshores.org - Emergency",
-      "captured_at": "2026-12-25T09:19:29-05:00"
+      "captured_at": "2026-12-26T08:56:40-05:00"
     },
     {
       "id": "bistro-hours",
@@ -866,13 +852,13 @@
       ],
       "source_url": "https://www.vshores.org/shores-bistro/",
       "source_name": "vshores.org - Shores Bistro",
-      "captured_at": "2026-12-25T09:19:29-05:00"
+      "captured_at": "2026-12-26T08:56:40-05:00"
     },
     {
       "id": "courts-today",
       "topic": "courts",
-      "title": "Court Conditions - Friday, December 25th",
-      "text": "Court conditions posted for Friday, December 25th:\nPickleball Courts: Open (Note: All games are to be played to 9 points regardless if someone is waiting or not. You must exit the court after each game is played. Thank you for your patience and understanding.)\nAthletic Club Tennis Courts: Open - 3,4,6 for 7:30 am Play (Closed - 1,2,5,7&8 - These courts should be ready by 9:30 am. Note: Courts 4,5,7 & 8 are available daily for evening play under lights. Please turn off all lights after play, thank you.)\nSocial Tennis Courts: Closed Until Further Notice\nBocce Lanes: Closed Until Further Notice\n\nCourt availability is updated on vshores.org when weather changes conditions.",
+      "title": "Court Conditions - Saturday, December 26th",
+      "text": "Court conditions posted for Saturday, December 26th:\nPickleball Courts: Open (Note: All games are to be played to 9 points regardless if someone is waiting or not. You must exit the court after each game is played. Thank you for your patience and understanding.)\nAthletic Club Tennis Courts: Open (Note: Courts 4,5,7 & 8 are available daily for evening play under lights. Please turn off all lights after play, thank you.)\nSocial Tennis Courts: Closed Until Further Notice\nBocce Lanes: Closed Until Further Notice\n\nCourt availability is updated on vshores.org when weather changes conditions.",
       "keywords": [
         "bocce",
         "closed",
@@ -887,7 +873,7 @@
       ],
       "source_url": "https://www.vshores.org/tennis-court-conditions/",
       "source_name": "vshores.org - Tennis/Pickleball/Bocce Court Conditions",
-      "captured_at": "2026-12-25T09:19:29-05:00",
+      "captured_at": "2026-12-26T08:56:40-05:00",
       "items": [
         {
           "label": "Pickleball Courts",
@@ -896,8 +882,8 @@
         },
         {
           "label": "Athletic Club Tennis Courts",
-          "value": "Open - 3,4,6 for 7:30 am Play",
-          "note": "Closed - 1,2,5,7&8 - These courts should be ready by 9:30 am. Note: Courts 4,5,7 & 8 are available daily for evening play under lights. Please turn off all lights after play, thank you."
+          "value": "Open",
+          "note": "Note: Courts 4,5,7 & 8 are available daily for evening play under lights. Please turn off all lights after play, thank you."
         },
         {
           "label": "Social Tennis Courts",
@@ -928,7 +914,7 @@
       ],
       "source_url": "https://www.vshores.org/tennis-court-conditions/",
       "source_name": "vshores.org - Tennis/Pickleball/Bocce Court Conditions",
-      "captured_at": "2026-12-25T09:19:29-05:00"
+      "captured_at": "2026-12-26T08:56:40-05:00"
     },
     {
       "id": "clubs-all",
@@ -992,7 +978,7 @@
       ],
       "source_url": "https://www.vshores.org/clubs/",
       "source_name": "vshores.org - Clubs A - C",
-      "captured_at": "2026-12-25T09:19:29-05:00",
+      "captured_at": "2026-12-26T08:56:40-05:00",
       "items": [
         {
           "label": "Art Studio"
@@ -1120,7 +1106,7 @@
       ],
       "source_url": "https://www.vshores.org/social-events/",
       "source_name": "vshores.org - HOA Social Events",
-      "captured_at": "2026-12-25T09:19:29-05:00"
+      "captured_at": "2026-12-26T08:56:40-05:00"
     },
     {
       "id": "shows-entertainment",
@@ -1154,7 +1140,7 @@
       ],
       "source_url": "https://www.vshores.org/hoa-shows/",
       "source_name": "vshores.org - HOA Entertainment Shows",
-      "captured_at": "2026-12-25T09:19:29-05:00"
+      "captured_at": "2026-12-26T08:56:40-05:00"
     },
     {
       "id": "shows-activities",
@@ -1177,13 +1163,13 @@
       ],
       "source_url": "https://www.vshores.org/hoa-activities-and-announcements/",
       "source_name": "vshores.org - HOA Activities and Announcements",
-      "captured_at": "2026-12-25T09:19:29-05:00"
+      "captured_at": "2026-12-26T08:56:40-05:00"
     },
     {
       "id": "fitness-upcoming",
       "topic": "fitness",
       "title": "Fitness Classes",
-      "text": "Fitness and activity sessions in the home page's Upcoming Events list:\nFriday, December 25, 2026, 10 AM to 11 AM  Let's Dance Club\nFriday, December 25, 2026, 1 PM to 1:50 PM  Stretch & Balance\nFriday, December 25, 2026, 3 PM to 5 PM  Ping Pong\nSaturday, December 26, 2026, 8:30 AM to 9:30 AM  Mix It Up\nSaturday, December 26, 2026, 10 AM to 11:30 AM  Mind, Body, Yoga Club\nSunday, December 27, 2026, 9 AM to 10 AM  Fitness For All\n\nThe monthly Fitness Calendar is posted as an image on the Fitness Calendar page.",
+      "text": "Fitness and activity sessions in the home page's Upcoming Events list:\nSaturday, December 26, 2026, 10 AM to 11:30 AM  Mind, Body, Yoga Club\nSunday, December 27, 2026, 9 AM to 10 AM  Fitness For All\nMonday, December 28, 2026, 8 AM to 9 AM  Cardio Sculpt Interval (Intermediate)\nMonday, December 28, 2026, 9:10 AM to 10:10 AM  Fitness Gold Workout\nMonday, December 28, 2026, 10 AM to 11 AM  LET'S DANCE CLUB\n\nThe monthly Fitness Calendar is posted as an image on the Fitness Calendar page.",
       "keywords": [
         "aerobics",
         "cardio",
@@ -1200,7 +1186,7 @@
       ],
       "source_url": "https://www.vshores.org/fitness-classes/",
       "source_name": "vshores.org - Fitness Calendar",
-      "captured_at": "2026-12-25T09:19:29-05:00"
+      "captured_at": "2026-12-26T08:56:40-05:00"
     },
     {
       "id": "sports-overview",
@@ -1221,7 +1207,7 @@
       ],
       "source_url": "https://www.vshores.org/sports/",
       "source_name": "vshores.org - Sports",
-      "captured_at": "2026-12-25T09:19:29-05:00"
+      "captured_at": "2026-12-26T08:56:40-05:00"
     },
     {
       "id": "office-hours",
@@ -1241,7 +1227,7 @@
       ],
       "source_url": "https://www.vshores.org/home/",
       "source_name": "vshores.org - Home",
-      "captured_at": "2026-12-25T09:19:29-05:00"
+      "captured_at": "2026-12-26T08:56:40-05:00"
     },
     {
       "id": "about-community",
@@ -1259,7 +1245,7 @@
       ],
       "source_url": "https://www.vshores.org/about-valencia-shores-1/",
       "source_name": "vshores.org - About Valencia Shores",
-      "captured_at": "2026-12-25T09:19:29-05:00"
+      "captured_at": "2026-12-26T08:56:40-05:00"
     },
     {
       "id": "public-bocce",
